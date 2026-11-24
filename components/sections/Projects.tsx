@@ -1,26 +1,26 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { motion, useReducedMotion } from 'framer-motion';
 import {
   ArrowRight,
-  FolderGit2,
-  ExternalLink,
-  Github,
-  Code,
   Cloud,
+  Code,
+  ExternalLink,
+  FolderGit2,
   Gamepad2,
-  Wrench,
+  Github,
   Globe,
+  Wrench,
 } from '@/components/ui/Icon';
-import Link from 'next/link';
-import { featuredProjects, projects } from '@/data/projects';
+import { featuredProjects, projects, type Project } from '@/data/projects';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { LinkButton } from '@/components/ui/Button';
+import { ProjectPreviewVisual } from '@/components/ui/ProjectPreviewVisual';
 import { cn } from '@/lib/utils';
 import { useLocale } from '@/components/providers/LocaleProvider';
 import { getText } from '@/lib/i18n';
-import { SafeImage } from '@/components/ui/SafeImage';
 
 const categoryIcons = {
   web: Globe,
@@ -30,186 +30,401 @@ const categoryIcons = {
   tool: Wrench,
 };
 
-const categoryColors = {
-  web: 'bg-google-blue-bg text-google-blue',
-  cloud: 'bg-google-green-bg text-google-green',
-  sim: 'bg-google-yellow-bg text-google-yellow',
-  game: 'bg-google-green-bg text-google-green',
-  tool: 'bg-google-red-bg text-google-red',
+type ProjectsProps = {
+  featuredOnly?: boolean;
+  availableImages?: Record<string, string>;
 };
 
-export function Projects({ featuredOnly = false }: { featuredOnly?: boolean }) {
+export function Projects({ featuredOnly = false, availableImages = {} }: ProjectsProps) {
   const [activeCategory, setActiveCategory] = useState<string>('all');
   const { locale, t } = useLocale();
   const shouldReduceMotion = useReducedMotion();
-  const visibleProjects = featuredOnly ? featuredProjects : projects;
 
+  const visibleProjects = featuredOnly ? featuredProjects : projects;
   const filteredProjects =
-    activeCategory === 'all'
+    featuredOnly || activeCategory === 'all'
       ? visibleProjects
       : visibleProjects.filter((p) => p.category === activeCategory);
 
-  const categories = ['all', ...Array.from(new Set(visibleProjects.map((p) => p.category)))];
+  const categories = ['all', ...Array.from(new Set(projects.map((p) => p.category)))];
+
+  const leadProject: Project | undefined = featuredOnly ? visibleProjects[0] : undefined;
+  const secondaryFeatured = featuredOnly ? visibleProjects.slice(1, 3) : [];
 
   return (
-    <section id="projects" className="bg-google-workspace/70 py-20 dark:bg-background sm:py-28">
+    <section id={featuredOnly ? 'work' : 'projects'} className="bg-background py-16 sm:py-24">
+      {featuredOnly && <div id="projects" aria-hidden="true" className="scroll-mt-24" />}
       <div className="container">
         <SectionHeading
           icon={<FolderGit2 className="h-4 w-4" />}
+          eyebrow={t('projects.eyebrow')}
           title={featuredOnly ? t('projects.title') : t('projects.allTitle')}
           subtitle={t('projects.subtitle')}
           level={featuredOnly ? 'h2' : 'h1'}
         />
 
-        {/* Category filter */}
-        <div className="mb-10 flex flex-wrap items-center justify-center gap-2">
-          {categories.map((cat) => {
-            const Icon =
-              cat === 'all' ? FolderGit2 : categoryIcons[cat as keyof typeof categoryIcons];
-            const count =
-              cat === 'all'
-                ? visibleProjects.length
-                : visibleProjects.filter((p) => p.category === cat).length;
-            return (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => setActiveCategory(cat)}
-                className={cn(
-                  'inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold transition-all',
-                  activeCategory === cat
-                    ? 'border-google-blue bg-google-blue text-white shadow-google-sm'
-                    : 'border-google-border bg-card text-muted-foreground shadow-google-sm hover:border-google-blue hover:bg-google-blue-bg hover:text-google-blue dark:hover:bg-accent'
-                )}
-              >
-                <Icon className="h-3.5 w-3.5" />
-                {t(`projects.categories.${cat}`)}
-                <span className="ml-1 text-xs opacity-70">({count})</span>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Projects grid */}
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {filteredProjects.map((project, idx) => {
-            const Icon = categoryIcons[project.category];
-            return (
+        {featuredOnly ? (
+          /* Homepage Asymmetric Case-Study Showcase */
+          <div className="space-y-6">
+            {leadProject ? (
               <motion.article
-                key={project.id}
-                layout
-                initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={shouldReduceMotion ? undefined : { opacity: 0, y: 20 }}
-                transition={{
-                  delay: shouldReduceMotion ? 0 : idx * 0.05,
-                  duration: shouldReduceMotion ? 0 : 0.3,
-                }}
-                className="workspace-card workspace-card-hover group relative flex flex-col overflow-hidden"
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-40px 0px' }}
+                transition={{ duration: shouldReduceMotion ? 0 : 0.4 }}
+                className="workspace-card workspace-card-hover grid grid-cols-1 overflow-hidden lg:grid-cols-12"
               >
-                {/* Image / product header */}
-                <div className="relative h-48 overflow-hidden bg-google-blue-bg/60 dark:bg-accent">
-                  {project.image ? (
-                    <SafeImage
-                      src={project.image}
-                      alt={project.title}
-                      fill
-                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                      className="object-cover transition-transform duration-500 group-hover:scale-110"
-                      fallback={
-                        <div className="flex h-full w-full items-center justify-center">
-                          <Icon className="h-16 w-16 text-google-blue/45" />
-                        </div>
-                      }
-                    />
-                  ) : (
-                    <div className="flex h-full w-full items-center justify-center">
-                      <Icon className="h-16 w-16 text-google-blue/45" />
-                    </div>
-                  )}
-
-                  {/* Featured badge */}
-                  {project.featured && (
-                    <div className="absolute right-3 top-3">
-                      <span className="rounded-full border border-google-yellow/30 bg-google-yellow-bg px-2.5 py-0.5 text-xs font-bold text-google-yellow backdrop-blur-sm dark:bg-google-yellow/15">
-                        {t('common.featured')}
-                      </span>
-                    </div>
-                  )}
-
-                  {/* Category badge */}
-                  <div className="absolute left-3 top-3">
-                    <span
-                      className={cn(
-                        'inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-bold capitalize backdrop-blur-sm dark:bg-accent',
-                        categoryColors[project.category]
-                      )}
-                    >
-                      <Icon className="h-3 w-3" />
-                      {t(`projects.categories.${project.category}`)}
-                    </span>
-                  </div>
+                <div className="min-h-[260px] border-b border-border sm:min-h-[320px] lg:col-span-7 lg:min-h-[360px] lg:border-b-0 lg:border-r">
+                  <ProjectPreviewVisual
+                    visualType={leadProject.visualType}
+                    title={leadProject.title}
+                    imageSrc={availableImages[leadProject.slug]}
+                  />
                 </div>
 
-                {/* Content */}
-                <div className="flex flex-1 flex-col p-6">
-                  <h3 className="mb-2 text-lg font-bold transition-colors group-hover:text-google-blue">
-                    {project.title}
-                  </h3>
-                  <p className="mb-4 line-clamp-2 text-sm text-muted-foreground">
-                    {getText(project.shortDescription, locale)}
-                  </p>
+                <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-5">
+                  <div>
+                    <div className="flex flex-wrap items-center gap-2 text-xs">
+                      <span className="rounded-full bg-brand-100 px-2.5 py-0.5 font-medium text-brand-800 dark:bg-accent dark:text-brand-300">
+                        {t(`projects.categories.${leadProject.category}`)}
+                      </span>
+                      <span className="font-mono text-muted-foreground">
+                        {getText(leadProject.context, locale)}
+                      </span>
+                    </div>
 
-                  {/* Technologies */}
-                  <div className="mb-4 flex flex-wrap gap-1.5">
-                    {project.technologies.slice(0, 4).map((tech) => (
-                      <span
-                        key={tech}
-                        className="rounded-full bg-google-blue-bg px-2.5 py-0.5 text-xs font-semibold text-google-blue dark:bg-accent"
+                    <h3 className="mt-3 font-display text-2xl font-semibold tracking-tight text-foreground">
+                      <Link
+                        href={`/projects/${leadProject.slug}`}
+                        className="rounded-sm transition-colors hover:text-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:hover:text-brand-300"
                       >
-                        {tech}
-                      </span>
-                    ))}
-                    {project.technologies.length > 4 && (
-                      <span className="rounded-full bg-muted px-2.5 py-0.5 text-xs font-semibold text-muted-foreground">
-                        +{project.technologies.length - 4}
-                      </span>
-                    )}
+                        {leadProject.title}
+                      </Link>
+                    </h3>
+
+                    <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground sm:text-base">
+                      {getText(leadProject.shortDescription, locale)}
+                    </p>
+
+                    {/* Outcome Metrics */}
+                    <div className="mt-5 grid grid-cols-3 gap-2">
+                      {leadProject.metrics.slice(0, 3).map((metric) => (
+                        <div
+                          key={metric.value}
+                          className="rounded-xl border border-border/70 bg-brand-50/70 px-2.5 py-2 dark:bg-accent/50"
+                        >
+                          <div className="font-mono text-xs font-semibold text-brand-800 dark:text-brand-300 sm:text-sm">
+                            {metric.value}
+                          </div>
+                          <div className="mt-0.5 text-[11px] leading-tight text-muted-foreground">
+                            {getText(metric.label, locale)}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+
+                    {/* Stack */}
+                    <div className="mt-5 flex flex-wrap gap-1.5">
+                      {leadProject.technologies.slice(0, 5).map((tech) => (
+                        <span
+                          key={tech}
+                          className="rounded-full border border-border bg-background px-2.5 py-0.5 text-xs font-medium text-foreground/85"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
                   </div>
 
-                  {/* Links */}
-                  <div className="mt-auto flex flex-wrap items-center gap-2">
-                    {project.githubUrl && (
-                      <LinkButton href={project.githubUrl} external variant="outline" size="sm">
-                        <Github className="h-3.5 w-3.5" />
-                        {t('projects.viewCode')}
-                      </LinkButton>
-                    )}
-                    {project.liveUrl && (
-                      <LinkButton href={project.liveUrl} external variant="primary" size="sm">
+                  <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-border/80 pt-5">
+                    <LinkButton href={`/projects/${leadProject.slug}`} variant="primary" size="md">
+                      <span>{t('projects.viewDetails')}</span>
+                      <ArrowRight className="h-4 w-4" />
+                    </LinkButton>
+                    {leadProject.liveUrl && (
+                      <LinkButton href={leadProject.liveUrl} external variant="outline" size="md">
                         <ExternalLink className="h-3.5 w-3.5" />
-                        {t('projects.viewLive')}
+                        <span>{t('projects.viewLive')}</span>
                       </LinkButton>
                     )}
-                    <Link
-                      href={`/projects/${project.slug}`}
-                      className="ml-auto text-xs font-bold text-google-blue hover:underline"
-                    >
-                      {t('projects.viewDetails')} →
-                    </Link>
+                    {leadProject.githubUrl && (
+                      <LinkButton href={leadProject.githubUrl} external variant="outline" size="md">
+                        <Github className="h-3.5 w-3.5" />
+                        <span>{t('projects.viewCode')}</span>
+                      </LinkButton>
+                    )}
                   </div>
                 </div>
               </motion.article>
-            );
-          })}
-        </div>
+            ) : (
+              <div className="workspace-card p-8 text-center text-sm text-muted-foreground">
+                {t('projects.subtitle')}
+              </div>
+            )}
 
-        {featuredOnly && (
-          <div className="mt-10 flex justify-center">
-            <LinkButton href="/projects" variant="outline" size="lg">
-              {t('projects.viewAll')}
-              <ArrowRight className="h-4 w-4" />
-            </LinkButton>
+            {/* 2-Column Supporting Flagship Case Studies */}
+            {secondaryFeatured.length > 0 && (
+              <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+                {secondaryFeatured.map((project, idx) => (
+                  <motion.article
+                    key={project.id}
+                    initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: '-40px 0px' }}
+                    transition={{
+                      duration: shouldReduceMotion ? 0 : 0.35,
+                      delay: shouldReduceMotion ? 0 : idx * 0.08,
+                    }}
+                    className="workspace-card workspace-card-hover flex flex-col overflow-hidden"
+                  >
+                    <div className="h-[240px] border-b border-border sm:h-[260px]">
+                      <ProjectPreviewVisual
+                        visualType={project.visualType}
+                        title={project.title}
+                        imageSrc={availableImages[project.slug]}
+                      />
+                    </div>
+
+                    <div className="flex flex-1 flex-col p-6">
+                      <div className="flex flex-wrap items-center gap-2 text-xs">
+                        <span className="rounded-full bg-brand-100 px-2.5 py-0.5 font-medium text-brand-800 dark:bg-accent dark:text-brand-300">
+                          {t(`projects.categories.${project.category}`)}
+                        </span>
+                        <span className="font-mono text-muted-foreground">
+                          {getText(project.context, locale)}
+                        </span>
+                      </div>
+
+                      <h3 className="mt-2.5 font-display text-xl font-semibold tracking-tight text-foreground">
+                        <Link
+                          href={`/projects/${project.slug}`}
+                          className="rounded-sm transition-colors hover:text-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:hover:text-brand-300"
+                        >
+                          {project.title}
+                        </Link>
+                      </h3>
+
+                      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                        {getText(project.shortDescription, locale)}
+                      </p>
+
+                      {/* Metrics */}
+                      <div className="mt-4 grid grid-cols-3 gap-2">
+                        {project.metrics.slice(0, 3).map((metric) => (
+                          <div
+                            key={metric.value}
+                            className="rounded-xl border border-border/70 bg-brand-50/70 px-2.5 py-2 dark:bg-accent/50"
+                          >
+                            <div className="font-mono text-xs font-semibold text-brand-800 dark:text-brand-300">
+                              {metric.value}
+                            </div>
+                            <div className="mt-0.5 truncate text-[11px] text-muted-foreground">
+                              {getText(metric.label, locale)}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+
+                      {/* Stack */}
+                      <div className="mt-4 flex flex-wrap gap-1.5">
+                        {project.technologies.slice(0, 5).map((tech) => (
+                          <span
+                            key={tech}
+                            className="rounded-full border border-border bg-background px-2.5 py-0.5 text-xs font-medium text-foreground/85"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                        {project.technologies.length > 5 && (
+                          <span className="rounded-full bg-muted px-2.5 py-0.5 text-xs font-medium text-muted-foreground">
+                            +{project.technologies.length - 5}
+                          </span>
+                        )}
+                      </div>
+
+                      <div className="mt-auto flex flex-wrap items-center gap-2 pt-5">
+                        <LinkButton href={`/projects/${project.slug}`} variant="tonal" size="md">
+                          <span>{t('projects.viewDetails')}</span>
+                          <ArrowRight className="h-4 w-4" />
+                        </LinkButton>
+                        {project.liveUrl && (
+                          <LinkButton href={project.liveUrl} external variant="outline" size="md">
+                            <ExternalLink className="h-3.5 w-3.5" />
+                            <span>{t('projects.viewLive')}</span>
+                          </LinkButton>
+                        )}
+                        {project.githubUrl && (
+                          <LinkButton href={project.githubUrl} external variant="outline" size="md">
+                            <Github className="h-3.5 w-3.5" />
+                            <span>{t('projects.viewCode')}</span>
+                          </LinkButton>
+                        )}
+                      </div>
+                    </div>
+                  </motion.article>
+                ))}
+              </div>
+            )}
+
+            <div className="flex justify-center pt-4">
+              <LinkButton href="/projects" variant="outline" size="lg">
+                <span>{t('projects.viewAll')}</span>
+                <ArrowRight className="h-4 w-4" />
+              </LinkButton>
+            </div>
+          </div>
+        ) : (
+          /* Full Archive View (/projects) with Category Filter */
+          <div>
+            <div
+              role="tablist"
+              aria-label={t('projects.allTitle')}
+              className="mb-8 flex flex-wrap items-center gap-2"
+            >
+              {categories.map((cat) => {
+                const Icon =
+                  cat === 'all' ? FolderGit2 : categoryIcons[cat as keyof typeof categoryIcons];
+                const count =
+                  cat === 'all'
+                    ? projects.length
+                    : projects.filter((p) => p.category === cat).length;
+                const isSelected = activeCategory === cat;
+
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    role="tab"
+                    aria-selected={isSelected}
+                    onClick={() => setActiveCategory(cat)}
+                    className={cn(
+                      'inline-flex min-h-[44px] items-center gap-2 rounded-full border px-4 text-sm font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.98] disabled:opacity-50',
+                      isSelected
+                        ? 'border-brand-600 bg-brand-600 text-white shadow-google-sm dark:border-brand-500 dark:bg-brand-500'
+                        : 'border-border bg-card text-muted-foreground hover:border-brand-500/60 hover:bg-brand-50 hover:text-brand-800 dark:hover:bg-accent dark:hover:text-brand-300'
+                    )}
+                  >
+                    <Icon className="h-3.5 w-3.5" />
+                    <span>{t(`projects.categories.${cat}`)}</span>
+                    <span className="text-xs opacity-75">({count})</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {filteredProjects.length > 0 ? (
+              <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+                {filteredProjects.map((project, idx) => (
+                  <motion.article
+                    key={project.id}
+                    layout
+                    initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{
+                      delay: shouldReduceMotion ? 0 : idx * 0.04,
+                      duration: shouldReduceMotion ? 0 : 0.28,
+                    }}
+                    className="workspace-card workspace-card-hover flex flex-col overflow-hidden"
+                  >
+                    <div className="h-[220px] border-b border-border sm:h-[240px]">
+                      <ProjectPreviewVisual
+                        visualType={project.visualType}
+                        title={project.title}
+                        imageSrc={availableImages[project.slug]}
+                      />
+                    </div>
+
+                    <div className="flex flex-1 flex-col p-6">
+                      <div className="flex flex-wrap items-center gap-2 text-xs">
+                        <span className="rounded-full bg-brand-100 px-2.5 py-0.5 font-medium text-brand-800 dark:bg-accent dark:text-brand-300">
+                          {t(`projects.categories.${project.category}`)}
+                        </span>
+                        <span className="font-mono text-muted-foreground">
+                          {getText(project.context, locale)}
+                        </span>
+                      </div>
+
+                      <h2 className="mt-2.5 font-display text-xl font-semibold tracking-tight text-foreground">
+                        <Link
+                          href={`/projects/${project.slug}`}
+                          className="rounded-sm transition-colors hover:text-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:hover:text-brand-300"
+                        >
+                          {project.title}
+                        </Link>
+                      </h2>
+
+                      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                        {getText(project.shortDescription, locale)}
+                      </p>
+
+                      {project.metrics.length > 0 && (
+                        <div className="mt-4 flex flex-wrap gap-2">
+                          {project.metrics.slice(0, 3).map((metric) => (
+                            <span
+                              key={metric.value}
+                              className="rounded-lg bg-brand-50 px-2.5 py-1 text-xs dark:bg-accent/60"
+                            >
+                              <strong className="font-mono text-brand-800 dark:text-brand-300">
+                                {metric.value}
+                              </strong>{' '}
+                              <span className="text-muted-foreground">
+                                {getText(metric.label, locale)}
+                              </span>
+                            </span>
+                          ))}
+                        </div>
+                      )}
+
+                      <div className="mt-4 flex flex-wrap gap-1.5">
+                        {project.technologies.slice(0, 5).map((tech) => (
+                          <span
+                            key={tech}
+                            className="rounded-full border border-border bg-background px-2.5 py-0.5 text-xs font-medium text-foreground/85"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                        {project.technologies.length > 5 && (
+                          <span className="rounded-full bg-muted px-2.5 py-0.5 text-xs font-medium text-muted-foreground">
+                            +{project.technologies.length - 5}
+                          </span>
+                        )}
+                      </div>
+
+                      <div className="mt-auto flex flex-wrap items-center gap-2 pt-5">
+                        <LinkButton href={`/projects/${project.slug}`} variant="tonal" size="md">
+                          <span>{t('projects.viewDetails')}</span>
+                          <ArrowRight className="h-4 w-4" />
+                        </LinkButton>
+                        {project.githubUrl && (
+                          <LinkButton href={project.githubUrl} external variant="outline" size="md">
+                            <Github className="h-3.5 w-3.5" />
+                            <span>{t('projects.viewCode')}</span>
+                          </LinkButton>
+                        )}
+                        {project.liveUrl && (
+                          <LinkButton href={project.liveUrl} external variant="outline" size="md">
+                            <ExternalLink className="h-3.5 w-3.5" />
+                            <span>{t('projects.viewLive')}</span>
+                          </LinkButton>
+                        )}
+                      </div>
+                    </div>
+                  </motion.article>
+                ))}
+              </div>
+            ) : (
+              <div className="workspace-card flex flex-col items-center justify-center p-10 text-center">
+                <p className="text-sm text-muted-foreground">{t('projects.subtitle')}</p>
+                <button
+                  type="button"
+                  onClick={() => setActiveCategory('all')}
+                  className="mt-4 inline-flex min-h-[44px] items-center rounded-full bg-brand-600 px-5 text-sm font-medium text-white focus-visible:ring-2 active:scale-[0.98] disabled:opacity-50"
+                >
+                  {t('projects.categories.all')}
+                </button>
+              </div>
+            )}
           </div>
         )}
       </div>
