@@ -12,14 +12,6 @@ export type Certification = {
 
 export const certifications: Certification[] = [
   {
-    id: 'learn-lua',
-    name: 'Learn Lua Course',
-    issuer: 'Codecademy',
-    issuerShort: 'Codecademy',
-    issueDate: '2024-09-01',
-    category: 'programming',
-  },
-  {
     id: 'learn-cpp',
     name: 'Learn C++',
     issuer: 'Codecademy',
@@ -28,8 +20,8 @@ export const certifications: Certification[] = [
     category: 'programming',
   },
   {
-    id: 'cpp-dasar',
-    name: 'C++ Dasar',
+    id: 'cpp-fundamentals',
+    name: 'C++ Fundamentals',
     issuer: 'Skilvul',
     issuerShort: 'Skilvul',
     issueDate: '2024-09-01',

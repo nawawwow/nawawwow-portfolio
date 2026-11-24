@@ -3,32 +3,32 @@ export const personal = {
   shortName: 'Nawawi',
   initials: 'AN',
   role: {
-    en: 'Simulator Developer',
-    id: 'Simulator Developer',
+    en: 'Full-Stack Software Engineer',
+    id: 'Full-Stack Software Engineer',
   },
   bio: {
-    en: `Hello, I'm Ahmad Nawawi, and my journey with computers started in elementary school. Despite occasional scolding from my parents for spending too much time on the computer, it remained my constant companion.
+    en: `Hello, I'm Ahmad Nawawi. My journey with computers began in elementary school—starting from curiosity around games and the internet, tweaking game mods, and discovering that Minecraft was built with Java.
 
-As I delved into the world of computers, the internet became my playground. Social media became a realm where I made friends, engaged in chats, and even played games with newfound connections. It was during this digital exploration that I stumbled upon coding, tweaking game mods, and unraveling the mysteries of programming languages. My fascination grew when I discovered that Minecraft was crafted using Java.
+That curiosity led me to SMK Telkom Purwokerto and later to Telkom University (Institut Teknologi Telkom Purwokerto), where I graduated Cum Laude (GPA 3.72/4.00) in Software Engineering while also graduating with Distinction (Top Graduate) from Bangkit Academy Cloud Computing led by Google, GoTo, and Traveloka.
 
-This curiosity led me to SMK Telkom Purwokerto, where I formalized my passion for coding. Web development became my first love, and I dived into HTML, CSS, and JavaScript as my foundational skills. Inspired by expert friends, I specialized in ReactJs for front-end web development, and now, I'm eager to explore the realms of back-end web development.
+Today, I work as a Full-Stack Software Engineer and Simulator Developer at PT. Falah Inovasi Teknologi, solely architecting and delivering end-to-end vertical stacks across React, TypeScript, Node.js, Electron.js, Tailwind CSS, and C++ (X-Plane 12 SDK, VBS4)—building 60 FPS real-time cockpit interfaces, desktop Instructor Operating Stations (IOS), and low-latency telemetry bridges.
 
-Looking ahead, my goal is to flourish in the Google corporate environment, leveraging my coding expertise to make significant contributions. Beyond that, I dream of creating a local tech community in my city, fostering growth and development.
+Beyond my day job, I build web products such as AksaraCV (an Indonesian ATS CV builder built with Next.js, TypeScript, Zustand, and Zod) and remain deeply passionate about cloud architecture and tech community leadership.
 
-Excited about the journey ahead and open to connecting with like-minded individuals! Let's code the future together.`,
-    id: `Halo, saya Ahmad Nawawi, perjalanan saya dengan komputer dimulai sejak sekolah dasar. Meskipun sering dimarahi orang tua karena terlalu lama di depan komputer, komputer tetap menjadi teman setia saya.
+Always open to connecting on full-stack engineering, real-time web/desktop systems, simulation R&D, and cloud infrastructure. Let's build something impactful together.`,
+    id: `Halo, saya Ahmad Nawawi. Perjalanan saya dengan komputer dimulai sejak sekolah dasar—berawal dari rasa ingin tahu pada game dan internet, mengutak-atik mod game, hingga mengetahui bahwa Minecraft dibangun menggunakan Java.
 
-Seiring mendalami dunia komputer, internet menjadi tempat bermain saya. Media sosial menjadi tempat saya berteman, mengobrol, dan bermain dengan teman baru. Di eksplorasi digital inilah saya mulai menemukan coding, mengutak-atik mod game, dan mengungkap misteri bahasa pemrograman. Kekaguman saya bertambah ketika mengetahui bahwa Minecraft dibuat dengan Java.
+Rasa ingin tahu tersebut membawa saya ke SMK Telkom Purwokerto dan kemudian Telkom University (Institut Teknologi Telkom Purwokerto), tempat saya lulus dengan predikat Cum Laude (IPK 3.72/4.00) di bidang Software Engineering sekaligus meraih predikat Distinction Graduate (Top Graduate) dari Bangkit Academy Cloud Computing oleh Google, GoTo, dan Traveloka.
 
-Rasa ingin tahu ini membawa saya ke SMK Telkom Purwokerto, tempat saya memformalisasi passion terhadap coding. Web development menjadi cinta pertama saya, dan saya mendalami HTML, CSS, dan JavaScript sebagai skill dasar. Terinspirasi oleh teman-teman yang ahli, saya spesialisasi di ReactJs untuk front-end web development, dan sekarang saya ingin mengeksplorasi back-end web development.
+Saat ini saya berkarya sebagai Full-Stack Software Engineer dan Simulator Developer di PT. Falah Inovasi Teknologi—merancang dan membangun vertical stack end-to-end lintas React, TypeScript, Node.js, Electron.js, Tailwind CSS, dan C++ (X-Plane 12 SDK, VBS4), mulai dari antarmuka kokpit real-time 60 FPS, desktop Instructor Operating Station (IOS), hingga telemetry bridge berlatensi rendah.
 
-Ke depan, target saya adalah berkembang di lingkungan korporat Google, memanfaatkan keahlian coding untuk memberikan kontribusi signifikan. Lebih dari itu, saya bermimpi membangun komunitas tech lokal di kota saya, mendukung pertumbuhan dan pengembangan.
+Di luar pekerjaan utama, saya juga membangun produk web seperti AksaraCV (pembuat CV ATS Indonesia dengan Next.js, TypeScript, Zustand, dan Zod) serta terus bersemangat di bidang arsitektur cloud dan pengembangan komunitas teknologi.
 
-Antusias dengan perjalanan ke depan dan terbuka untuk terhubung dengan individu yang memiliki visi yang sama! Mari kita kode masa depan bersama.`,
+Terbuka untuk terhubung seputar full-stack engineering, sistem web/desktop real-time, R&D simulasi, dan infrastruktur cloud. Mari membangun solusi berdampak bersama.`,
   },
   shortBio: {
-    en: 'Simulator Developer at PT. Falah Inovasi Teknologi, focused on R&D for aviation and military simulation systems. Cumlaude graduate of Telkom University with a strong passion for web development, cloud computing, and community building.',
-    id: 'Simulator Developer di PT. Falah Inovasi Teknologi, fokus pada R&D sistem simulasi penerbangan dan militer. Lulusan Cumlaude Telkom University dengan passion kuat di web development, cloud computing, dan pembangunan komunitas.',
+    en: 'Full-Stack Software Engineer (Cum Laude, Telkom University; Distinction Graduate, Bangkit Academy) specializing in real-time web, desktop, and simulation systems across React, TypeScript, Node.js, Electron.js, C++, and Google Cloud.',
+    id: 'Full-Stack Software Engineer (Cum Laude, Telkom University; Distinction Graduate, Bangkit Academy) dengan fokus pada sistem web real-time, desktop, dan simulasi menggunakan React, TypeScript, Node.js, Electron.js, C++, dan Google Cloud.',
   },
   email: 'nawawwow@gmail.com',
   phone: '+62 857-0180-3349',
@@ -44,24 +44,24 @@ Antusias dengan perjalanan ke depan dan terbuka untuk terhubung dengan individu 
     email: 'mailto:nawawwow@gmail.com',
   },
   stats: {
-    followers: 714,
+    followers: 776,
     yearsExperience: 5,
-    projects: 4,
+    projects: 6,
     communityMembers: 211,
   },
   roles: {
     en: [
+      'Full-Stack Software Engineer',
       'Simulator Developer',
-      'Web Developer',
+      'React & TypeScript Engineer',
       'Cloud Engineer',
-      'Tech Enthusiast',
       'Community Builder',
     ],
     id: [
+      'Full-Stack Software Engineer',
       'Simulator Developer',
-      'Web Developer',
+      'React & TypeScript Engineer',
       'Cloud Engineer',
-      'Tech Enthusiast',
       'Community Builder',
     ],
   },
