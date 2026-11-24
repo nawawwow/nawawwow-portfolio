@@ -1,16 +1,18 @@
 'use client';
 
 import Link from 'next/link';
-import { Github, Linkedin, Mail, Twitter, Instagram, ArrowUp } from '@/components/ui/Icon';
+import { ArrowUp, Download, Github, Linkedin, Mail, Whatsapp } from '@/components/ui/Icon';
 import { useReducedMotion } from 'framer-motion';
 import { useLocale } from '@/components/providers/LocaleProvider';
 import { personal } from '@/data/personal';
 import { getText } from '@/lib/i18n';
+import { buildQuickWhatsAppUrl } from '@/lib/contact';
 
 const navLinks = [
-  { href: '/', key: 'nav.home' },
-  { href: '/#about', key: 'nav.about' },
-  { href: '/#projects', key: 'nav.projects' },
+  { href: '/#work', key: 'nav.work' },
+  { href: '/#services', key: 'nav.services' },
+  { href: '/about', key: 'nav.about' },
+  { href: '/projects', key: 'nav.projects' },
   { href: '/blog', key: 'nav.blog' },
   { href: '/#contact', key: 'nav.contact' },
 ];
@@ -24,78 +26,76 @@ export function Footer() {
     window.scrollTo({ top: 0, behavior: shouldReduceMotion ? 'auto' : 'smooth' });
   };
 
+  const quickWhatsAppUrl = buildQuickWhatsAppUrl(personal.whatsappNumber, locale);
+
   return (
-    <footer className="border-t border-google-border bg-card">
-      <div className="container py-10">
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
-          {/* About */}
-          <div className="space-y-3">
-            <Link href="/" className="flex items-center gap-2 font-bold">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-google-border bg-card text-sm font-extrabold text-google-blue shadow-google-sm">
+    <footer className="border-t border-border bg-card">
+      <div className="container py-12">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-12">
+          {/* Brand Summary */}
+          <div className="space-y-3 md:col-span-5">
+            <Link
+              href="/"
+              className="inline-flex min-h-[44px] items-center gap-2.5 font-display font-semibold text-foreground"
+            >
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-brand-200 bg-brand-50 font-mono text-xs font-bold text-brand-700 dark:border-brand-400/25 dark:bg-accent dark:text-brand-300">
                 AN
-              </div>
+              </span>
               <span>{personal.name}</span>
             </Link>
-            <p className="text-sm text-muted-foreground">
+            <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">
               {getText(personal.role, locale)} {t('footer.basedIn')}{' '}
               {getText(personal.location, locale)}. {t('footer.building')}
             </p>
-            <div className="flex items-center gap-2">
-              <Link
+            <div className="flex items-center gap-2 pt-1">
+              <a
+                href={quickWhatsAppUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border bg-background text-muted-foreground transition-colors hover:border-brand-500/60 hover:bg-brand-50 hover:text-brand-700 active:scale-[0.98] dark:hover:bg-accent dark:hover:text-brand-300"
+                aria-label="WhatsApp"
+              >
+                <Whatsapp className="h-4 w-4" />
+              </a>
+              <a
                 href={personal.social.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-full p-2 transition-colors hover:bg-google-blue-bg hover:text-google-blue dark:hover:bg-accent"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border bg-background text-muted-foreground transition-colors hover:border-brand-500/60 hover:bg-brand-50 hover:text-brand-700 active:scale-[0.98] dark:hover:bg-accent dark:hover:text-brand-300"
                 aria-label="GitHub"
               >
                 <Github className="h-4 w-4" />
-              </Link>
-              <Link
+              </a>
+              <a
                 href={personal.social.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-full p-2 transition-colors hover:bg-google-blue-bg hover:text-google-blue dark:hover:bg-accent"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border bg-background text-muted-foreground transition-colors hover:border-brand-500/60 hover:bg-brand-50 hover:text-brand-700 active:scale-[0.98] dark:hover:bg-accent dark:hover:text-brand-300"
                 aria-label="LinkedIn"
               >
                 <Linkedin className="h-4 w-4" />
-              </Link>
-              <Link
-                href={personal.social.twitter}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-full p-2 transition-colors hover:bg-google-blue-bg hover:text-google-blue dark:hover:bg-accent"
-                aria-label="Twitter"
-              >
-                <Twitter className="h-4 w-4" />
-              </Link>
-              <Link
-                href={personal.social.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-full p-2 transition-colors hover:bg-google-blue-bg hover:text-google-blue dark:hover:bg-accent"
-                aria-label="Instagram"
-              >
-                <Instagram className="h-4 w-4" />
-              </Link>
-              <Link
+              </a>
+              <a
                 href={personal.social.email}
-                className="rounded-full p-2 transition-colors hover:bg-google-blue-bg hover:text-google-blue dark:hover:bg-accent"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border bg-background text-muted-foreground transition-colors hover:border-brand-500/60 hover:bg-brand-50 hover:text-brand-700 active:scale-[0.98] dark:hover:bg-accent dark:hover:text-brand-300"
                 aria-label="Email"
               >
                 <Mail className="h-4 w-4" />
-              </Link>
+              </a>
             </div>
           </div>
 
-          {/* Quick Links */}
-          <div>
-            <h3 className="mb-3 text-sm font-semibold">{t('footer.quickLinks')}</h3>
-            <ul className="space-y-2">
+          {/* Navigation */}
+          <div className="md:col-span-3">
+            <h3 className="mb-3 font-display text-sm font-semibold text-foreground">
+              {t('footer.quickLinks')}
+            </h3>
+            <ul className="grid grid-cols-2 gap-x-4 gap-y-1 md:grid-cols-1">
               {navLinks.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                    className="inline-flex min-h-[36px] items-center text-sm text-muted-foreground transition-colors hover:text-brand-700 dark:hover:text-brand-300"
                   >
                     {t(link.key)}
                   </Link>
@@ -104,27 +104,43 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Contact */}
-          <div>
-            <h3 className="mb-3 text-sm font-semibold">{t('footer.getInTouch')}</h3>
-            <ul className="space-y-2 text-sm text-muted-foreground">
+          {/* Direct Contact & CV */}
+          <div className="md:col-span-4">
+            <h3 className="mb-3 font-display text-sm font-semibold text-foreground">
+              {t('footer.getInTouch')}
+            </h3>
+            <ul className="space-y-1.5 text-sm text-muted-foreground">
               <li>
-                <Link
+                <a
+                  href={quickWhatsAppUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[36px] items-center gap-2 transition-colors hover:text-brand-700 dark:hover:text-brand-300"
+                >
+                  <Whatsapp className="h-3.5 w-3.5 text-brand-600 dark:text-brand-300" />
+                  <span>{personal.phone} (WhatsApp)</span>
+                </a>
+              </li>
+              <li>
+                <a
                   href={personal.social.email}
-                  className="transition-colors hover:text-foreground"
+                  className="inline-flex min-h-[36px] items-center gap-2 transition-colors hover:text-brand-700 dark:hover:text-brand-300"
                 >
-                  {personal.email}
-                </Link>
+                  <Mail className="h-3.5 w-3.5 text-brand-600 dark:text-brand-300" />
+                  <span>{personal.email}</span>
+                </a>
               </li>
               <li>
-                <Link
-                  href={`tel:${personal.phone.replace(/\s/g, '')}`}
-                  className="transition-colors hover:text-foreground"
+                <a
+                  href={personal.resumeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[36px] items-center gap-2 transition-colors hover:text-brand-700 dark:hover:text-brand-300"
                 >
-                  {personal.phone}
-                </Link>
+                  <Download className="h-3.5 w-3.5 text-brand-600 dark:text-brand-300" />
+                  <span>{t('hero.downloadCV')} (PDF)</span>
+                </a>
               </li>
-              <li>{getText(personal.location, locale)}</li>
             </ul>
           </div>
         </div>
@@ -133,16 +149,14 @@ export function Footer() {
           <p className="text-xs text-muted-foreground">
             © {year} {personal.name}. {t('footer.allRights')}
           </p>
-          <p className="text-xs text-muted-foreground">
-            {t('footer.builtWith')} <span className="text-google-red">heart</span>
-          </p>
+          <p className="text-xs text-muted-foreground">{t('footer.builtWith')}</p>
           <button
             type="button"
             onClick={scrollToTop}
-            className="inline-flex items-center gap-2 rounded-full border border-google-border px-3 py-1.5 text-xs font-semibold transition-colors hover:border-google-blue hover:bg-google-blue-bg hover:text-google-blue dark:hover:bg-accent"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-border bg-background px-4 text-xs font-medium text-foreground transition-colors hover:border-brand-500/60 hover:bg-brand-50 hover:text-brand-800 active:scale-[0.98] dark:hover:bg-accent dark:hover:text-brand-300"
           >
-            <ArrowUp className="h-3 w-3" />
-            {t('footer.backToTop')}
+            <ArrowUp className="h-3.5 w-3.5" />
+            <span>{t('footer.backToTop')}</span>
           </button>
         </div>
       </div>

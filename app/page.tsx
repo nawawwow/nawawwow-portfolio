@@ -1,24 +1,23 @@
 import { Hero } from '@/components/sections/Hero';
-import { About } from '@/components/sections/About';
-import { Skills } from '@/components/sections/Skills';
-import { Experience } from '@/components/sections/Experience';
+import { CredibilityStrip } from '@/components/sections/CredibilityStrip';
 import { Projects } from '@/components/sections/Projects';
-import { Education } from '@/components/sections/Education';
-import { Certifications } from '@/components/sections/Certifications';
-import { Blog } from '@/components/sections/Blog';
+import { Services } from '@/components/sections/Services';
+import { Experience } from '@/components/sections/Experience';
+import { Skills } from '@/components/sections/Skills';
 import { Contact } from '@/components/sections/Contact';
+import { getAvailableProjectImages } from '@/lib/project-assets';
 
 export default function HomePage() {
+  const availableImages = getAvailableProjectImages();
+
   return (
     <>
-      <Hero />
-      <About />
+      <Hero availableImages={availableImages} />
+      <CredibilityStrip />
+      <Projects featuredOnly availableImages={availableImages} />
+      <Services />
+      <Experience compact />
       <Skills />
-      <Experience />
-      <Projects featuredOnly />
-      <Education />
-      <Certifications />
-      <Blog />
       <Contact />
     </>
   );

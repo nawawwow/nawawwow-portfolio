@@ -1,6 +1,7 @@
 import { Projects } from '@/components/sections/Projects';
 import { getServerLocale } from '@/lib/server-locale';
 import { translate } from '@/lib/i18n';
+import { getAvailableProjectImages } from '@/lib/project-assets';
 
 export async function generateMetadata() {
   const locale = await getServerLocale();
@@ -11,9 +12,11 @@ export async function generateMetadata() {
 }
 
 export default function ProjectsPage() {
+  const availableImages = getAvailableProjectImages();
+
   return (
     <div className="pt-20">
-      <Projects />
+      <Projects availableImages={availableImages} />
     </div>
   );
 }

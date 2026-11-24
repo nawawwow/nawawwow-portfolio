@@ -4,22 +4,26 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { Menu, X, Download, Github, Linkedin, Mail } from '@/components/ui/Icon';
+import { ArrowRight, Github, Linkedin, Menu, Whatsapp, X } from '@/components/ui/Icon';
 import { personal } from '@/data/personal';
 import { cn } from '@/lib/utils';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
 import { LanguageSwitcher } from '@/components/ui/LanguageSwitcher';
+import { LinkButton } from '@/components/ui/Button';
 import { useLocale } from '@/components/providers/LocaleProvider';
+import { buildQuickWhatsAppUrl } from '@/lib/contact';
 
-const navLinks = [
-  { href: '/', key: 'nav.home' },
-  { href: '/#about', key: 'nav.about' },
-  { href: '/#skills', key: 'nav.skills' },
-  { href: '/#experience', key: 'nav.experience' },
-  { href: '/#projects', key: 'nav.projects' },
-  { href: '/#education', key: 'nav.education' },
-  { href: '/blog', key: 'nav.blog' },
+const desktopNavLinks = [
+  { href: '/#work', key: 'nav.work' },
+  { href: '/#services', key: 'nav.services' },
+  { href: '/about', key: 'nav.about' },
   { href: '/#contact', key: 'nav.contact' },
+];
+
+const mobileNavLinks = [
+  ...desktopNavLinks,
+  { href: '/projects', key: 'nav.projects' },
+  { href: '/blog', key: 'nav.blog' },
 ];
 
 export function Navbar() {
@@ -32,7 +36,7 @@ export function Navbar() {
   const toggleRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
+    const onScroll = () => setScrolled(window.scrollY > 16);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -64,97 +68,72 @@ export function Navbar() {
     };
   }, [closeMenu, isOpen]);
 
+  const quickWhatsAppUrl = buildQuickWhatsAppUrl(personal.whatsappNumber, locale);
+
   return (
     <header
       className={cn(
-        'fixed inset-x-0 top-0 z-50 transition-all duration-300',
+        'fixed inset-x-0 top-0 z-50 transition-all duration-200',
         scrolled
-          ? 'border-b border-google-border/80 bg-card/90 shadow-google-sm backdrop-blur-md supports-[backdrop-filter]:bg-card/80'
-          : 'bg-transparent'
+          ? 'border-b border-border/80 bg-card/90 shadow-google-sm backdrop-blur-md supports-[backdrop-filter]:bg-card/80'
+          : 'bg-background/70 backdrop-blur-sm'
       )}
     >
-      <div className="container flex h-16 items-center justify-between">
-        {/* Logo */}
+      <div className="container flex h-16 items-center justify-between gap-4">
+        {/* Brand Monogram */}
         <Link
           href="/"
-          className="group flex items-center gap-2 font-bold transition-colors hover:text-google-blue"
+          className="group inline-flex min-h-[44px] items-center gap-2.5 font-display font-semibold text-foreground transition-colors hover:text-brand-700 dark:hover:text-brand-300"
         >
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-google-border bg-card text-sm font-extrabold text-google-blue shadow-google-sm transition-all group-hover:border-google-blue group-hover:bg-google-blue-bg">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-brand-200 bg-brand-50 font-mono text-xs font-bold text-brand-700 shadow-sm transition-colors group-hover:border-brand-500 group-hover:bg-brand-600 group-hover:text-white dark:border-brand-400/25 dark:bg-accent dark:text-brand-300">
             AN
-          </div>
-          <span className="hidden text-sm sm:inline-block">{personal.shortName}</span>
+          </span>
+          <span className="text-sm tracking-tight">{personal.name}</span>
         </Link>
 
-        {/* Desktop Nav */}
-        <nav className="hidden lg:flex">
+        {/* Focused 4-Link Desktop Nav */}
+        <nav className="hidden md:flex" aria-label="Main navigation">
           <ul className="flex items-center gap-1">
-            {navLinks.map((link) => (
-              <li key={link.href}>
-                <Link
-                  href={link.href}
-                  className={cn(
-                    'rounded-full px-3 py-2 text-sm font-semibold text-muted-foreground transition-colors hover:bg-google-blue-bg hover:text-google-blue dark:hover:bg-accent',
-                    pathname === link.href && 'bg-google-blue-bg text-google-blue dark:bg-accent'
-                  )}
-                >
-                  {t(link.key)}
-                </Link>
-              </li>
-            ))}
+            {desktopNavLinks.map((link) => {
+              const isActive = pathname === link.href;
+              return (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className={cn(
+                      'inline-flex min-h-[40px] items-center rounded-full px-3.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-brand-50 hover:text-brand-800 dark:hover:bg-accent dark:hover:text-brand-300',
+                      isActive && 'bg-brand-100 text-brand-800 dark:bg-accent dark:text-brand-300'
+                    )}
+                  >
+                    {t(link.key)}
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         </nav>
 
-        {/* Right side */}
-        <div className="flex items-center gap-1">
-          {/* Social links (desktop) */}
-          <div className="hidden items-center gap-1 md:flex">
-            <Link
-              href={personal.social.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-full p-2 text-muted-foreground transition-colors hover:bg-google-blue-bg hover:text-google-blue dark:hover:bg-accent"
-              aria-label="GitHub"
-            >
-              <Github className="h-4 w-4" />
-            </Link>
-            <Link
-              href={personal.social.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-full p-2 text-muted-foreground transition-colors hover:bg-google-blue-bg hover:text-google-blue dark:hover:bg-accent"
-              aria-label="LinkedIn"
-            >
-              <Linkedin className="h-4 w-4" />
-            </Link>
-            <Link
-              href={personal.social.email}
-              className="rounded-full p-2 text-muted-foreground transition-colors hover:bg-google-blue-bg hover:text-google-blue dark:hover:bg-accent"
-              aria-label="Email"
-            >
-              <Mail className="h-4 w-4" />
-            </Link>
-          </div>
-
+        {/* Controls + Single Primary CTA */}
+        <div className="flex items-center gap-2">
           <LanguageSwitcher />
           <ThemeToggle />
 
-          {/* Resume button (desktop) */}
-          <Link
-            href="/Ahmad_Nawawi_CV.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="ml-1 hidden items-center gap-2 rounded-full bg-google-blue px-4 py-2 text-sm font-semibold text-white shadow-google-sm transition-all hover:bg-google-blue-dark hover:shadow-google-md md:inline-flex"
+          <LinkButton
+            href="/#contact"
+            variant="primary"
+            size="md"
+            className="hidden sm:inline-flex"
           >
-            <Download className="h-3.5 w-3.5" />
-            <span>CV</span>
-          </Link>
+            <span>{t('nav.startProject')}</span>
+            <ArrowRight className="h-3.5 w-3.5" />
+          </LinkButton>
 
-          {/* Mobile menu button */}
+          {/* Mobile Drawer Toggle */}
           <button
             type="button"
             ref={toggleRef}
             onClick={() => (isOpen ? closeMenu() : setIsOpen(true))}
-            className="ml-1 rounded-full border border-google-border bg-card p-2 shadow-google-sm transition-colors hover:bg-google-blue-bg hover:text-google-blue dark:hover:bg-accent lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border bg-card text-foreground shadow-google-sm transition-colors hover:border-brand-500/60 hover:bg-brand-50 hover:text-brand-800 active:scale-[0.98] dark:hover:bg-accent dark:hover:text-brand-300 md:hidden"
             aria-label={locale === 'id' ? 'Buka menu' : 'Open menu'}
             aria-expanded={isOpen}
             aria-controls="mobile-navigation"
@@ -164,7 +143,7 @@ export function Navbar() {
         </div>
       </div>
 
-      {/* Mobile menu */}
+      {/* Mobile Drawer */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
@@ -174,60 +153,63 @@ export function Navbar() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: shouldReduceMotion ? 0 : 0.2 }}
-            className="overflow-hidden border-t border-google-border bg-card/95 shadow-google-sm backdrop-blur-md lg:hidden"
+            className="overflow-hidden border-t border-border bg-card/95 shadow-google-md backdrop-blur-md md:hidden"
           >
-            <nav className="container py-4">
+            <nav className="container py-4" aria-label="Mobile navigation">
               <ul className="flex flex-col gap-1">
-                {navLinks.map((link) => (
+                {mobileNavLinks.map((link) => (
                   <li key={link.href}>
                     <Link
                       href={link.href}
                       onClick={closeMenu}
-                      className="block rounded-full px-4 py-2 text-sm font-semibold text-muted-foreground transition-colors hover:bg-google-blue-bg hover:text-google-blue dark:hover:bg-accent"
+                      className="flex min-h-[44px] items-center rounded-xl px-4 text-sm font-medium text-foreground transition-colors hover:bg-brand-50 hover:text-brand-800 dark:hover:bg-accent dark:hover:text-brand-300"
                     >
                       {t(link.key)}
                     </Link>
                   </li>
                 ))}
-                <li className="mt-2 flex items-center gap-2 px-3 pt-2">
-                  <Link
+              </ul>
+
+              <div className="mt-4 flex items-center justify-between gap-3 border-t border-border pt-4">
+                <div className="flex items-center gap-2">
+                  <a
+                    href={quickWhatsAppUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="WhatsApp"
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border bg-background text-brand-700 transition-colors hover:bg-brand-50 dark:text-brand-300 dark:hover:bg-accent"
+                  >
+                    <Whatsapp className="h-4 w-4" />
+                  </a>
+                  <a
                     href={personal.social.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="rounded-full p-2 transition-colors hover:bg-google-blue-bg hover:text-google-blue dark:hover:bg-accent"
                     aria-label="GitHub"
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border bg-background text-muted-foreground transition-colors hover:text-brand-700 dark:hover:text-brand-300"
                   >
                     <Github className="h-4 w-4" />
-                  </Link>
-                  <Link
+                  </a>
+                  <a
                     href={personal.social.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="rounded-full p-2 transition-colors hover:bg-google-blue-bg hover:text-google-blue dark:hover:bg-accent"
                     aria-label="LinkedIn"
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border bg-background text-muted-foreground transition-colors hover:text-brand-700 dark:hover:text-brand-300"
                   >
                     <Linkedin className="h-4 w-4" />
-                  </Link>
-                  <Link
-                    href={personal.social.email}
-                    className="rounded-full p-2 transition-colors hover:bg-google-blue-bg hover:text-google-blue dark:hover:bg-accent"
-                    aria-label="Email"
-                  >
-                    <Mail className="h-4 w-4" />
-                  </Link>
-                </li>
-                <li className="px-3">
-                  <Link
-                    href="/Ahmad_Nawawi_CV.pdf"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-2 flex w-full items-center justify-center gap-2 rounded-full bg-google-blue px-4 py-2 text-sm font-semibold text-white shadow-google-sm transition-all hover:bg-google-blue-dark"
-                  >
-                    <Download className="h-3.5 w-3.5" />
-                    <span>{t('hero.downloadCV')}</span>
-                  </Link>
-                </li>
-              </ul>
+                  </a>
+                </div>
+
+                <Link
+                  href="/#contact"
+                  onClick={closeMenu}
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-brand-600 px-5 text-sm font-medium text-white shadow-google-sm transition-colors hover:bg-brand-700 dark:bg-brand-500"
+                >
+                  <span>{t('nav.startProject')}</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
             </nav>
           </motion.div>
         )}

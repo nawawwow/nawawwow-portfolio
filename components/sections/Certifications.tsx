@@ -2,21 +2,13 @@
 
 import { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { Award, Calendar, BadgeCheck, Filter } from '@/components/ui/Icon';
+import { Award, BadgeCheck, Calendar, Filter } from '@/components/ui/Icon';
 import { certifications } from '@/data/certifications';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { cn, formatDate } from '@/lib/utils';
 import { useLocale } from '@/components/providers/LocaleProvider';
 
 const issuers = ['all', ...Array.from(new Set(certifications.map((c) => c.issuerShort)))];
-
-const issuerColors: Record<string, string> = {
-  Dicoding: 'bg-google-blue-bg text-google-blue',
-  Google: 'bg-google-green-bg text-google-green',
-  Bangkit: 'bg-google-red-bg text-google-red',
-  Codecademy: 'bg-google-blue-bg text-google-blue',
-  Skilvul: 'bg-google-yellow-bg text-google-yellow',
-};
 
 export function Certifications() {
   const [activeIssuer, setActiveIssuer] = useState<string>('all');
@@ -29,94 +21,98 @@ export function Certifications() {
       : certifications.filter((c) => c.issuerShort === activeIssuer);
 
   return (
-    <section className="bg-google-workspace/70 py-20 dark:bg-background sm:py-28">
+    <section id="certifications" className="bg-background py-16 sm:py-24">
       <div className="container">
         <SectionHeading
-          icon={<Award className="h-4 w-4" />}
+          icon={<Award className="h-3.5 w-3.5" />}
+          eyebrow={t('certifications.eyebrow')}
           title={t('certifications.title')}
           subtitle={t('certifications.subtitle')}
         />
 
-        {/* Issuer filter */}
+        {/* Unified Google Blue Issuer Filter */}
         <div
-          className="mb-10 flex flex-wrap items-center justify-center gap-2"
+          className="mb-8 flex flex-wrap items-center gap-2"
           role="group"
           aria-label={t('certifications.title')}
         >
-          <Filter className="h-3.5 w-3.5 text-muted-foreground" />
-          {issuers.map((issuer) => (
-            <button
-              key={issuer}
-              type="button"
-              onClick={() => setActiveIssuer(issuer)}
-              aria-pressed={activeIssuer === issuer}
-              className={cn(
-                'rounded-full border px-3 py-1.5 text-xs font-semibold transition-all',
-                activeIssuer === issuer
-                  ? 'border-google-blue bg-google-blue text-white shadow-google-sm'
-                  : 'border-google-border bg-card text-muted-foreground shadow-google-sm hover:border-google-blue hover:bg-google-blue-bg hover:text-google-blue dark:hover:bg-accent'
-              )}
-            >
-              {issuer === 'all'
-                ? `${t('certifications.all')} (${certifications.length})`
-                : `${issuer} (${certifications.filter((c) => c.issuerShort === issuer).length})`}
-            </button>
-          ))}
+          <span className="mr-1 inline-flex h-10 w-10 items-center justify-center rounded-full bg-brand-50 text-brand-700 dark:bg-accent dark:text-brand-300">
+            <Filter className="h-3.5 w-3.5" />
+          </span>
+          {issuers.map((issuer) => {
+            const active = activeIssuer === issuer;
+            return (
+              <button
+                key={issuer}
+                type="button"
+                onClick={() => setActiveIssuer(issuer)}
+                aria-pressed={active}
+                className={cn(
+                  'min-h-[44px] rounded-full border px-4 text-xs font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.98] disabled:opacity-50',
+                  active
+                    ? 'border-brand-600 bg-brand-600 text-white shadow-google-sm dark:border-brand-500 dark:bg-brand-500'
+                    : 'border-border bg-card text-muted-foreground hover:border-brand-500/60 hover:bg-brand-50 hover:text-brand-800 dark:hover:bg-accent dark:hover:text-brand-300'
+                )}
+              >
+                {issuer === 'all'
+                  ? `${t('certifications.all')} (${certifications.length})`
+                  : `${issuer} (${certifications.filter((c) => c.issuerShort === issuer).length})`}
+              </button>
+            );
+          })}
         </div>
 
-        {/* Certifications grid */}
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {filteredCerts.map((cert, idx) => {
-            const issuerTone = issuerColors[cert.issuerShort] || 'bg-muted text-muted-foreground';
-            return (
-              <motion.div
+        {/* Certifications Grid */}
+        {filteredCerts.length > 0 ? (
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {filteredCerts.map((cert, idx) => (
+              <motion.article
                 key={cert.id}
                 layout
-                initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={shouldReduceMotion ? undefined : { opacity: 0, scale: 0.95 }}
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
                 transition={{
                   delay: shouldReduceMotion ? 0 : idx * 0.02,
-                  duration: shouldReduceMotion ? 0 : 0.3,
+                  duration: shouldReduceMotion ? 0 : 0.25,
                 }}
-                className="workspace-card workspace-card-hover group relative overflow-hidden p-4"
+                className="workspace-card workspace-card-hover relative overflow-hidden p-5"
               >
-                <div className="absolute inset-x-0 top-0 h-1 bg-google-blue" />
-
-                <div className="mb-2 flex items-start gap-3">
-                  <div
-                    className={cn(
-                      'flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-xl dark:bg-accent',
-                      issuerTone
-                    )}
-                  >
+                <div className="mb-3 flex items-start gap-3">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-100 text-brand-700 dark:bg-accent dark:text-brand-300">
                     <BadgeCheck className="h-4 w-4" />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <h3 className="text-sm font-semibold leading-tight" title={cert.name}>
+                    <h3
+                      className="font-display text-sm font-semibold leading-snug text-foreground"
+                      title={cert.name}
+                    >
                       {cert.name}
                     </h3>
                     <p className="mt-0.5 text-xs text-muted-foreground">{cert.issuer}</p>
                   </div>
                 </div>
 
-                <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-                  <span className="flex items-center gap-1">
-                    <Calendar className="h-3 w-3 text-google-blue" />
+                <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-muted-foreground">
+                  <span className="inline-flex items-center gap-1">
+                    <Calendar className="h-3.5 w-3.5 text-brand-600 dark:text-brand-300" />
                     {formatDate(cert.issueDate, locale)}
                   </span>
                   {cert.expiryDate && <span>→ {formatDate(cert.expiryDate, locale)}</span>}
                 </div>
 
                 {cert.credentialId && (
-                  <p className="mt-1 font-mono text-xs text-muted-foreground/70">
+                  <p className="mt-1.5 font-mono text-[11px] text-muted-foreground/80">
                     ID: {cert.credentialId}
                   </p>
                 )}
-              </motion.div>
-            );
-          })}
-        </div>
+              </motion.article>
+            ))}
+          </div>
+        ) : (
+          <div className="workspace-card p-8 text-center text-sm text-muted-foreground">
+            {t('certifications.subtitle')}
+          </div>
+        )}
       </div>
     </section>
   );
