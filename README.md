@@ -79,7 +79,6 @@ nawawwow-portfolio/
 ├── public/                 # Static assets
 │   └── profile.jpg         # Optional profile photo
 │
-├── .env.example            # Environment variables example
 ├── next.config.mjs         # Next.js configuration
 ├── tailwind.config.ts      # Tailwind configuration
 ├── tsconfig.json           # TypeScript configuration
