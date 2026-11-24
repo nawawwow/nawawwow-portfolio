@@ -11,13 +11,13 @@ import './globals.css';
 
 const outfit = Outfit({
   subsets: ['latin'],
-  variable: '--font-sans',
+  variable: '--font-display',
   display: 'swap',
 });
 
 const inter = Inter({
   subsets: ['latin'],
-  variable: '--font-ui',
+  variable: '--font-sans',
   display: 'swap',
 });
 
@@ -31,7 +31,10 @@ export async function generateMetadata(): Promise<Metadata> {
   const cookieStore = await cookies();
   const locale = resolveLocale(cookieStore.get(LOCALE_COOKIE)?.value);
   const role = personal.role[locale];
-  const description = personal.shortBio[locale];
+  const description =
+    locale === 'id'
+      ? 'Full-Stack Software Engineer (React, Next.js, TypeScript, Node.js, Electron & C++). Membangun aplikasi web full-stack, dashboard real-time 60 FPS, dan sistem cloud siap produksi untuk startup dan bisnis.'
+      : 'Full-Stack Software Engineer (React, Next.js, TypeScript, Node.js, Electron & C++). Engineering fast web apps, 60 FPS real-time dashboards, and production cloud systems for startups and teams.';
 
   return {
     metadataBase: new URL(siteUrl),
@@ -44,17 +47,15 @@ export async function generateMetadata(): Promise<Metadata> {
       'Ahmad Nawawi',
       'nawawwow',
       'Full-Stack Software Engineer',
-      'Software Engineer',
+      'Freelance Software Engineer Indonesia',
+      'Next.js Developer',
+      'React TypeScript Engineer',
+      'Electron Desktop Developer',
+      'Real-Time Dashboard Engineer',
       'Simulator Developer',
-      'React Developer',
-      'TypeScript',
-      'Next.js',
-      'Node.js',
-      'Electron.js',
       'C++',
+      'Node.js',
       'Google Cloud',
-      'Telkom University',
-      'Portfolio',
     ],
     authors: [{ name: personal.name, url: siteUrl }],
     creator: personal.name,
@@ -65,7 +66,7 @@ export async function generateMetadata(): Promise<Metadata> {
       url: siteUrl,
       title: `${personal.name} — ${role}`,
       description,
-      siteName: `${personal.name} Portfolio`,
+      siteName: `${personal.name}`,
     },
     twitter: {
       card: 'summary_large_image',

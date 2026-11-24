@@ -22,7 +22,7 @@ export function ThemeToggle() {
     return (
       <button
         type="button"
-        className="rounded-full border border-google-border bg-card p-2 shadow-google-sm transition-colors hover:bg-google-blue-bg hover:text-google-blue dark:hover:bg-accent"
+        className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-card text-foreground shadow-google-sm transition-colors hover:border-brand-500/60 hover:bg-brand-50 hover:text-brand-800 active:scale-[0.98] dark:hover:bg-accent dark:hover:text-brand-300"
         aria-label={t('theme.toggle')}
       >
         <Sun className="h-4 w-4" />
@@ -34,7 +34,7 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-      className="relative rounded-full border border-google-border bg-card p-2 shadow-google-sm transition-colors hover:bg-google-blue-bg hover:text-google-blue dark:hover:bg-accent"
+      className="relative inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-card text-foreground shadow-google-sm transition-colors hover:border-brand-500/60 hover:bg-brand-50 hover:text-brand-800 active:scale-[0.98] dark:hover:bg-accent dark:hover:text-brand-300"
       aria-label={nextTheme === 'light' ? t('theme.light') : t('theme.dark')}
     >
       <AnimatePresence mode="wait" initial={false}>

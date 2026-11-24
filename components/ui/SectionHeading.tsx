@@ -5,6 +5,7 @@ import { type ReactNode } from 'react';
 
 type SectionHeadingProps = {
   icon?: ReactNode;
+  eyebrow?: string;
   title: string;
   subtitle?: string;
   align?: 'left' | 'center';
@@ -13,6 +14,7 @@ type SectionHeadingProps = {
 
 export function SectionHeading({
   icon,
+  eyebrow,
   title,
   subtitle,
   align = 'left',
@@ -23,21 +25,29 @@ export function SectionHeading({
 
   return (
     <div
-      className={`mb-10 flex flex-col ${align === 'center' ? 'items-center text-center' : 'items-start'}`}
+      className={`mb-10 flex flex-col sm:mb-12 ${
+        align === 'center' ? 'items-center text-center' : 'items-start'
+      }`}
     >
+      {(eyebrow || icon) && (
+        <motion.div
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-40px 0px' }}
+          transition={{ duration: shouldReduceMotion ? 0 : 0.35 }}
+          className="workspace-chip mb-3"
+        >
+          {icon}
+          <span>{eyebrow || title}</span>
+        </motion.div>
+      )}
       <motion.div
-        initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
+        initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: '-50px 0px' }}
-        transition={{ duration: shouldReduceMotion ? 0 : 0.5 }}
-        className="flex items-center gap-2"
+        viewport={{ once: true, margin: '-40px 0px' }}
+        transition={{ duration: shouldReduceMotion ? 0 : 0.4 }}
       >
-        {icon && (
-          <span className="flex h-8 w-8 items-center justify-center rounded-xl border border-google-border bg-card text-google-blue shadow-google-sm">
-            {icon}
-          </span>
-        )}
-        <HeadingTag className="text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
+        <HeadingTag className="font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
           {title}
         </HeadingTag>
       </motion.div>
@@ -45,23 +55,16 @@ export function SectionHeading({
         <motion.p
           initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-50px 0px' }}
+          viewport={{ once: true, margin: '-40px 0px' }}
           transition={{
-            duration: shouldReduceMotion ? 0 : 0.5,
-            delay: shouldReduceMotion ? 0 : 0.1,
+            duration: shouldReduceMotion ? 0 : 0.4,
+            delay: shouldReduceMotion ? 0 : 0.06,
           }}
-          className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base"
+          className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base"
         >
           {subtitle}
         </motion.p>
       )}
-      <motion.div
-        initial={shouldReduceMotion ? false : { scaleX: 0 }}
-        whileInView={{ scaleX: 1 }}
-        viewport={{ once: true, margin: '-50px 0px' }}
-        transition={{ duration: shouldReduceMotion ? 0 : 0.6, delay: shouldReduceMotion ? 0 : 0.2 }}
-        className="mt-4 h-1 w-20 origin-left rounded-full bg-google-blue"
-      />
     </div>
   );
 }

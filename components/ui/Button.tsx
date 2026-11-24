@@ -4,26 +4,28 @@ import { cn } from '@/lib/utils';
 import { cva, type VariantProps } from 'class-variance-authority';
 
 const buttonVariants = cva(
-  'inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50',
+  'inline-flex items-center justify-center gap-2 rounded-full font-medium transition-all duration-150 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50',
   {
     variants: {
       variant: {
         primary:
-          'bg-google-blue text-white shadow-google-sm hover:bg-google-blue-dark hover:shadow-google-md',
+          'bg-brand-600 text-white shadow-google-sm hover:bg-brand-700 hover:shadow-google-md dark:bg-brand-500 dark:hover:bg-brand-600',
+        tonal:
+          'border border-brand-200 bg-brand-100 text-brand-800 hover:bg-brand-200/70 dark:border-brand-400/25 dark:bg-accent dark:text-brand-300 dark:hover:bg-brand-500/25',
         secondary:
-          'border border-google-border bg-card text-google-blue shadow-none hover:border-google-blue hover:bg-google-blue-bg dark:hover:bg-accent',
+          'border border-border bg-card text-brand-700 hover:border-brand-400 hover:bg-brand-50 dark:text-brand-300 dark:hover:bg-accent',
         outline:
-          'border border-google-border bg-card text-foreground shadow-none hover:border-google-blue hover:bg-google-blue-bg hover:text-google-blue dark:hover:bg-accent',
+          'border border-border bg-card text-foreground hover:border-brand-500/60 hover:bg-brand-50 hover:text-brand-800 dark:hover:bg-accent dark:hover:text-brand-300',
         ghost:
-          'text-google-gray hover:bg-google-blue-bg hover:text-google-blue dark:text-muted-foreground dark:hover:bg-accent',
+          'text-muted-foreground hover:bg-brand-100/70 hover:text-brand-800 dark:hover:bg-accent dark:hover:text-brand-300',
         gradient:
-          'bg-gradient-to-r from-google-blue to-google-green text-white shadow-google-sm hover:shadow-google-md',
+          'bg-brand-600 text-white shadow-google-sm hover:bg-brand-700 hover:shadow-google-md dark:bg-brand-500 dark:hover:bg-brand-600',
       },
       size: {
-        sm: 'h-8 px-3 text-xs',
-        md: 'h-10 px-4 text-sm',
-        lg: 'h-12 px-6 text-base',
-        icon: 'h-10 w-10',
+        sm: 'min-h-[36px] px-3.5 text-xs',
+        md: 'min-h-[44px] px-5 text-sm',
+        lg: 'min-h-[48px] px-6 text-sm sm:text-base',
+        icon: 'h-11 w-11',
       },
     },
     defaultVariants: {
