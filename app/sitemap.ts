@@ -8,9 +8,11 @@ function toUtcDate(value: string) {
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticRoutes: MetadataRoute.Sitemap = ['', '/about', '/projects', '/blog'].map((path) => ({
-    url: `${siteUrl}${path}`,
-  }));
+  const staticRoutes: MetadataRoute.Sitemap = ['', '/about', '/projects', '/blog', '/contact'].map(
+    (path) => ({
+      url: `${siteUrl}${path}`,
+    })
+  );
 
   const projectRoutes = projects.map((project) => ({
     url: `${siteUrl}/projects/${project.slug}`,

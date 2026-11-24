@@ -140,7 +140,7 @@ export function Navbar() {
 
           {/* Resume button (desktop) */}
           <Link
-            href="https://nawawwow.my.id/curriculum-vitae.html"
+            href="/Ahmad_Nawawi_CV.pdf"
             target="_blank"
             rel="noopener noreferrer"
             className="ml-1 hidden items-center gap-2 rounded-full bg-google-blue px-4 py-2 text-sm font-semibold text-white shadow-google-sm transition-all hover:bg-google-blue-dark hover:shadow-google-md md:inline-flex"
@@ -218,7 +218,7 @@ export function Navbar() {
                 </li>
                 <li className="px-3">
                   <Link
-                    href="https://nawawwow.my.id/curriculum-vitae.html"
+                    href="/Ahmad_Nawawi_CV.pdf"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="mt-2 flex w-full items-center justify-center gap-2 rounded-full bg-google-blue px-4 py-2 text-sm font-semibold text-white shadow-google-sm transition-all hover:bg-google-blue-dark"

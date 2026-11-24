@@ -144,12 +144,7 @@ export function Hero() {
                 {t('hero.viewProjects')}
                 <ArrowDown className="h-4 w-4" />
               </LinkButton>
-              <LinkButton
-                href="https://nawawwow.my.id/curriculum-vitae.html"
-                external
-                variant="outline"
-                size="lg"
-              >
+              <LinkButton href="/Ahmad_Nawawi_CV.pdf" external variant="outline" size="lg">
                 <Download className="h-4 w-4" />
                 {t('hero.downloadCV')}
               </LinkButton>
@@ -240,7 +235,7 @@ export function Hero() {
                   {
                     icon: Code2,
                     label: t('hero.frontend'),
-                    value: 'React',
+                    value: 'React & TS',
                     color: 'text-google-yellow',
                     bg: 'bg-google-yellow-bg',
                   },

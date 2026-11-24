@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import {
+  ArrowRight,
   FolderGit2,
   ExternalLink,
   Github,
@@ -202,6 +203,15 @@ export function Projects({ featuredOnly = false }: { featuredOnly?: boolean }) {
             );
           })}
         </div>
+
+        {featuredOnly && (
+          <div className="mt-10 flex justify-center">
+            <LinkButton href="/projects" variant="outline" size="lg">
+              {t('projects.viewAll')}
+              <ArrowRight className="h-4 w-4" />
+            </LinkButton>
+          </div>
+        )}
       </div>
     </section>
   );
