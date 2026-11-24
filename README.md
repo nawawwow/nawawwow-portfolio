@@ -1,6 +1,6 @@
 # Nawawwow Portfolio
 
-Personal portfolio website for **Ahmad Nawawi** — Simulator Developer, Web Development Enthusiast, and Bachelor of Computer Science (Cumlaude).
+Personal portfolio website for **Ahmad Nawawi** — Full-Stack Software Engineer, Simulator Developer, and Bachelor of Computer Science (Cum Laude).
 
 🔗 **Live:** [nawawwow.my.id](https://nawawwow.my.id) (when deployed)
 🔗 **LinkedIn:** [linkedin.com/in/nawawwow](https://www.linkedin.com/in/nawawwow)
