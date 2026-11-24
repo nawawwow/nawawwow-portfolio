@@ -32,6 +32,10 @@ Terbuka untuk terhubung seputar full-stack engineering, sistem web/desktop real-
   },
   email: 'nawawwow@gmail.com',
   phone: '+62 857-0180-3349',
+  whatsappNumber: '6285701803349',
+  whatsappUrl: 'https://wa.me/6285701803349',
+  resumeUrl: '/Ahmad_Nawawi_CV.pdf',
+  resumeHarvardUrl: '/Ahmad_Nawawi_Harvard_CV.pdf',
   location: {
     en: 'Jakarta, Indonesia',
     id: 'Jakarta, Indonesia',
