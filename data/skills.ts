@@ -1,3 +1,5 @@
+import type { LocalizedText } from '@/lib/i18n';
+
 export type Skill = {
   name: string;
   icon?: string;
@@ -7,10 +9,73 @@ export type Skill = {
 
 export type SkillCategory = {
   id: string;
-  name: { en: string; id: string };
-  description: { en: string; id: string };
+  name: LocalizedText;
+  description: LocalizedText;
   skills: Skill[];
 };
+
+export type CuratedStackGroup = {
+  id: string;
+  title: LocalizedText;
+  subtitle: LocalizedText;
+  items: string[];
+};
+
+export const curatedStackGroups: CuratedStackGroup[] = [
+  {
+    id: 'frontend',
+    title: { en: 'Frontend & Product UI', id: 'Frontend & Product UI' },
+    subtitle: {
+      en: 'Accessible, responsive web products & high-FPS interfaces',
+      id: 'Produk web responsif & antarmuka berkecepatan tinggi',
+    },
+    items: [
+      'React.js',
+      'Next.js',
+      'TypeScript',
+      'JavaScript',
+      'Tailwind CSS',
+      'Zustand',
+      'Zod',
+      'HTML & CSS',
+    ],
+  },
+  {
+    id: 'backend',
+    title: { en: 'Backend & Real-Time', id: 'Backend & Real-Time' },
+    subtitle: {
+      en: 'Low-latency bridges, APIs & structured persistence',
+      id: 'Bridge latensi rendah, API & penyimpanan terstruktur',
+    },
+    items: ['Node.js', 'Hapi.js', 'REST APIs', 'WebSocket', 'UDP / TCP', 'SQL', 'MySQL', 'SQLite'],
+  },
+  {
+    id: 'desktop-native',
+    title: { en: 'Desktop, Native & Simulation', id: 'Desktop, Native & Simulasi' },
+    subtitle: {
+      en: 'Operator consoles & native SDK integration',
+      id: 'Konsol operator & integrasi SDK native',
+    },
+    items: ['Electron.js', 'Electron IPC', 'C++', 'X-Plane 12 SDK', 'VBS4', 'Leaflet', 'Python'],
+  },
+  {
+    id: 'cloud-workflow',
+    title: { en: 'Cloud & Engineering Workflow', id: 'Cloud & Workflow Engineering' },
+    subtitle: {
+      en: 'Containerized deployments & collaborative delivery',
+      id: 'Deployment kontainer & pengiriman kolaboratif',
+    },
+    items: [
+      'Google Cloud Platform',
+      'Cloud Run',
+      'Microsoft Azure',
+      'Linux',
+      'Shell Scripting',
+      'Git & GitHub',
+      'Agile Delivery',
+    ],
+  },
+];
 
 export const skillCategories: SkillCategory[] = [
   {

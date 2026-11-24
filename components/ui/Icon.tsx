@@ -18,11 +18,15 @@ import {
   faClock,
   faCloud,
   faCode,
+  faCopy,
+  faDesktop,
   faDownload,
   faEnvelope,
+  faFileLines,
   faFilter,
   faFolderTree,
   faGamepad,
+  faGaugeHigh,
   faGlobe,
   faGraduationCap,
   faHouse,
@@ -33,22 +37,32 @@ import {
   faNewspaper,
   faPaperPlane,
   faPhone,
+  faRocket,
+  faServer,
+  faShieldHalved,
   faSpinner,
   faSun,
+  faTerminal,
   faUser,
   faUsers,
   faWandMagicSparkles,
   faWrench,
   faXmark,
 } from '@fortawesome/free-solid-svg-icons';
-import { faGithub, faInstagram, faLinkedin, faTwitter } from '@fortawesome/free-brands-svg-icons';
+import {
+  faGithub,
+  faInstagram,
+  faLinkedin,
+  faTwitter,
+  faWhatsapp,
+} from '@fortawesome/free-brands-svg-icons';
 import type { IconDefinition } from '@fortawesome/fontawesome-svg-core';
 
 type IconProps = Omit<FontAwesomeIconProps, 'icon'>;
 
 function createIcon(icon: IconDefinition) {
-  function Icon(props: IconProps) {
-    return <FontAwesomeIcon icon={icon} {...props} />;
+  function Icon({ 'aria-hidden': ariaHidden = true, ...props }: IconProps) {
+    return <FontAwesomeIcon icon={icon} aria-hidden={ariaHidden} {...props} />;
   }
 
   return Icon;
@@ -70,11 +84,15 @@ export const Clock = createIcon(faClock);
 export const Cloud = createIcon(faCloud);
 export const Code = createIcon(faCode);
 export const Code2 = createIcon(faCode);
+export const Copy = createIcon(faCopy);
+export const Desktop = createIcon(faDesktop);
 export const Download = createIcon(faDownload);
 export const ExternalLink = createIcon(faArrowUpRightFromSquare);
+export const FileText = createIcon(faFileLines);
 export const Filter = createIcon(faFilter);
 export const FolderGit2 = createIcon(faFolderTree);
 export const Gamepad2 = createIcon(faGamepad);
+export const Gauge = createIcon(faGaugeHigh);
 export const Github = createIcon(faGithub);
 export const Globe = createIcon(faGlobe);
 export const GraduationCap = createIcon(faGraduationCap);
@@ -90,11 +108,16 @@ export const Menu = createIcon(faBars);
 export const Moon = createIcon(faMoon);
 export const Newspaper = createIcon(faNewspaper);
 export const Phone = createIcon(faPhone);
+export const Rocket = createIcon(faRocket);
 export const Send = createIcon(faPaperPlane);
+export const Server = createIcon(faServer);
+export const Shield = createIcon(faShieldHalved);
 export const Sparkles = createIcon(faWandMagicSparkles);
 export const Sun = createIcon(faSun);
+export const Terminal = createIcon(faTerminal);
 export const Twitter = createIcon(faTwitter);
 export const User = createIcon(faUser);
 export const Users = createIcon(faUsers);
+export const Whatsapp = createIcon(faWhatsapp);
 export const Wrench = createIcon(faWrench);
 export const X = createIcon(faXmark);

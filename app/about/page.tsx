@@ -1,7 +1,9 @@
 import Link from 'next/link';
-import { ArrowLeft, User } from '@/components/ui/Icon';
+import { ArrowLeft } from '@/components/ui/Icon';
 import { About } from '@/components/sections/About';
-import { SectionHeading } from '@/components/ui/SectionHeading';
+import { Experience } from '@/components/sections/Experience';
+import { Education } from '@/components/sections/Education';
+import { Certifications } from '@/components/sections/Certifications';
 import { personal } from '@/data/personal';
 import { getServerLocale } from '@/lib/server-locale';
 import { getText, translate } from '@/lib/i18n';
@@ -23,32 +25,17 @@ export default async function AboutPage() {
       <div className="container pt-8">
         <Link
           href="/"
-          className="mb-8 inline-flex items-center gap-2 rounded-full border border-google-border bg-card px-4 py-2 text-sm font-semibold text-muted-foreground shadow-google-sm transition-colors hover:border-google-blue hover:bg-google-blue-bg hover:text-google-blue dark:hover:bg-accent"
+          className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-border bg-card px-4 text-sm font-medium text-muted-foreground shadow-google-sm transition-colors hover:border-brand-500/60 hover:bg-brand-50 hover:text-brand-800 active:scale-[0.98] dark:hover:bg-accent dark:hover:text-brand-300"
         >
           <ArrowLeft className="h-4 w-4" />
-          {t('common.backHome')}
+          <span>{t('common.backHome')}</span>
         </Link>
       </div>
 
       <About headingLevel="h1" />
-
-      {/* Full bio */}
-      <section className="container pb-20">
-        <div className="mx-auto max-w-3xl">
-          <SectionHeading
-            icon={<User className="h-4 w-4" />}
-            title={t('about.myStory')}
-            subtitle={t('about.storySubtitle')}
-          />
-          <div className="workspace-card space-y-4 p-6 text-sm leading-relaxed text-muted-foreground sm:p-8 sm:text-base">
-            {getText(personal.bio, locale)
-              .split('\n\n')
-              .map((paragraph, idx) => (
-                <p key={idx}>{paragraph}</p>
-              ))}
-          </div>
-        </div>
-      </section>
+      <Experience />
+      <Education />
+      <Certifications />
     </div>
   );
 }

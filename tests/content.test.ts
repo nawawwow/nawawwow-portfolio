@@ -3,6 +3,8 @@ import { certifications } from '../data/certifications';
 import { blogPosts } from '../data/posts';
 import { experiences } from '../data/experience';
 import { featuredProjects, projects } from '../data/projects';
+import { credibilityMetrics, engagementSteps, services } from '../data/services';
+import { curatedStackGroups } from '../data/skills';
 import {
   certificationCount,
   getLatestPosts,
@@ -71,11 +73,23 @@ describe('content selectors', () => {
   it('derives counts and featured projects from canonical data', () => {
     expect(certificationCount).toBe(certifications.length);
     expect(featuredProjects).toEqual(projects.filter((project) => project.featured));
+    expect(featuredProjects).toHaveLength(3);
+    expect(featuredProjects.every((project) => project.metrics.length >= 2)).toBe(true);
+    expect(featuredProjects.every((project) => Boolean(project.caseStudy))).toBe(true);
     expect(skillLevelPercentages).toEqual({
       expert: 100,
       advanced: 75,
       intermediate: 50,
       beginner: 25,
     });
+  });
+
+  it('defines complete client services, engagement steps, credibility metrics, and stack groups', () => {
+    expect(services).toHaveLength(3);
+    expect(engagementSteps).toHaveLength(4);
+    expect(credibilityMetrics).toHaveLength(4);
+    expect(curatedStackGroups).toHaveLength(4);
+    expect(services.every((service) => service.deliverables.en.length >= 3)).toBe(true);
+    expect(services.every((service) => service.deliverables.id.length >= 3)).toBe(true);
   });
 });
