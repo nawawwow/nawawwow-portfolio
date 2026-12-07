@@ -1,7 +1,13 @@
 import type { LocalizedText } from '@/lib/i18n';
 
 export type ProjectVisualType =
-  'aksaracv' | 'sar-console' | 'feedpicker' | 'resume-platform' | 'minecraft' | 'community';
+  | 'aksaracv'
+  | 'pantau-asn'
+  | 'sar-console'
+  | 'feedpicker'
+  | 'resume-platform'
+  | 'minecraft'
+  | 'community';
 
 export type ProjectMetric = {
   value: string;
@@ -39,62 +45,80 @@ export const projects: Project[] = [
   {
     id: 'aksaracv',
     slug: 'aksaracv',
-    title: 'AksaraCV — Indonesian ATS CV Builder',
+    title: 'AksaraCV — AI-Powered Harvard ATS CV Studio',
     visualType: 'aksaracv',
     role: { en: 'Creator & Full-Stack Engineer', id: 'Kreator & Full-Stack Engineer' },
     context: {
-      en: 'Personal SaaS Product · 2025 – Present',
-      id: 'Produk SaaS Personal · 2025 – Sekarang',
+      en: 'Live Product · v1.10.0 · 2025 – Present',
+      id: 'Produk Live · v1.10.0 · 2025 – Sekarang',
     },
     shortDescription: {
-      en: 'Watermark-free A4 ATS CV builder for Indonesian job seekers with deterministic 0–100 scoring, keyword matching, and instant PDF/DOCX export.',
-      id: 'Pembuat CV ATS A4 bebas watermark untuk pencari kerja Indonesia dengan skor ATS 0–100 deterministik, pencocok kata kunci, dan ekspor PDF/DOCX instan.',
+      en: 'Watermark-free A4 Next.js 16 + React 19 CV studio featuring Google Docs-style pagination, 0–100 ATS scoring, 5 Gemini AI workflows (Voice Interview Coach & TTS, EN/ID translate, PDF/DOCX import), and vector PDF/DOCX export.',
+      id: 'Studio CV A4 Next.js 16 + React 19 bebas watermark dengan paginasi ala Google Docs, skor ATS 0–100 deterministik, 5 alur Gemini AI (Wawancara Karier AI & TTS, terjemahan EN/ID, impor PDF/DOCX), serta ekspor PDF vektor & DOCX.',
     },
     longDescription: {
-      en: `AksaraCV eliminates surprise download paywalls for Indonesian job seekers by delivering a watermark-free A4 CV builder with real-time Harvard and ATS print preview plus instant PDF and DOCX export. Built with Next.js, React, TypeScript, and Tailwind CSS, featuring a deterministic 0–100 ATS scorer, keyword gap matcher, and an Indonesian AI co-writer backed by strict Zustand + Zod schema validation and mobile-first split-pane editing.`,
-      id: `AksaraCV menghilangkan paywall unduhan mendadak bagi pencari kerja Indonesia melalui pembuat CV A4 bebas watermark dengan pratinjau cetak Harvard/ATS real-time serta ekspor PDF dan DOCX instan. Dibangun dengan Next.js, React, TypeScript, dan Tailwind CSS, dilengkapi penilai ATS 0–100 deterministik, pencocok kesenjangan kata kunci, dan co-writer AI berbahasa Indonesia dengan validasi skema ketat Zustand + Zod serta editor split-pane mobile-first.`,
+      en: `AksaraCV eliminates surprise download paywalls for job seekers by delivering a local-first, watermark-free Pure Harvard A4 CV studio built with Next.js 16, React 19, TypeScript, Tailwind CSS v4, Zustand, and IndexedDB. Features Google Docs-style live A4 pagination, a deterministic 0–100 ATS scorer, JD keyword gap matcher, server-side vector PDF (PDFKit) & OOXML DOCX generation with 1:1 typography parity, and 5 rate-limited Gemini AI endpoints (Career Coach interview + Gemini 3.8 Flash TTS narration, cross-language EN/ID translation, multimodal PDF/DOCX import, and bullet rewriting) backed by strict Zod v4 validation, 155 Vitest unit/integration tests across 28 test files, and Playwright E2E coverage.`,
+      id: `AksaraCV menghilangkan paywall unduhan mendadak melalui studio CV Pure Harvard A4 local-first tanpa watermark yang dibangun dengan Next.js 16, React 19, TypeScript, Tailwind CSS v4, Zustand, dan IndexedDB. Dilengkapi paginasi A4 real-time ala Google Docs, penilai ATS 0–100 deterministik, pencocok kata kunci lowongan, ekspor PDF vektor (PDFKit) & OOXML DOCX dengan paritas tata letak 1:1, serta 5 endpoint Gemini AI (Wawancara Karier AI + narasi suara Gemini 3.8 Flash TTS, terjemahan lintas bahasa EN/ID, impor PDF/DOCX multimodal, dan co-writer) dengan validasi ketat Zod v4, 155 tes Vitest di 28 file, dan Playwright E2E.`,
     },
-    technologies: ['Next.js', 'React.js', 'TypeScript', 'Tailwind CSS', 'Zustand', 'Zod'],
+    technologies: [
+      'Next.js',
+      'React.js',
+      'TypeScript',
+      'Tailwind CSS',
+      'Zustand',
+      'Zod',
+      'Gemini API',
+      'PDFKit',
+      'Vitest',
+      'Playwright',
+    ],
     category: 'web',
     featured: true,
+    githubUrl: 'https://github.com/nawawwow/aksara-cv',
     liveUrl: 'https://aksara-cv.nawawwow.my.id',
     metrics: [
-      { value: '0–100', label: { en: 'Deterministic ATS Scorer', id: 'Skor ATS Deterministik' } },
+      {
+        value: '155 Tests',
+        label: { en: 'Vitest + Playwright E2E', id: 'Vitest + Playwright E2E' },
+      },
+      {
+        value: '5 AI Routes',
+        label: { en: 'Gemini 4 & 3.8 Flash TTS', id: 'Gemini 4 & 3.8 Flash TTS' },
+      },
       {
         value: '0 Paywall',
-        label: { en: 'Watermark-Free PDF/DOCX', id: 'PDF/DOCX Bebas Watermark' },
+        label: { en: '1:1 Vector PDF & DOCX', id: 'PDF Vektor & DOCX 1:1' },
       },
-      { value: 'Real-Time', label: { en: 'A4 Split-Pane Preview', id: 'Pratinjau A4 Split-Pane' } },
     ],
     caseStudy: {
       challenge: {
-        en: 'Most online CV builders lock Indonesian job seekers behind paywalls only after they spend an hour filling forms, or output multi-column designs that fail corporate ATS parsers.',
-        id: 'Sebagian besar pembuat CV online mengunci pengguna di balik paywall setelah mereka mengisi data berjam-jam, atau menghasilkan layout multi-kolom yang gagal dibaca sistem ATS perusahaan.',
+        en: 'Most online CV builders lock job seekers behind paywalls after filling out forms, output multi-column layouts that break ATS parsers, and suffer from layout drift between browser previews and exported files.',
+        id: 'Sebagian besar pembuat CV online mengunci pengguna di balik paywall setelah mengisi formulir, menghasilkan layout multi-kolom yang gagal dibaca ATS, atau mengalami perbedaan layout antara pratinjau web dan hasil unduhan.',
       },
       architecture: {
-        en: 'Engineered a modular Next.js App Router + TypeScript workspace powered by Zustand state slices and strict Zod schemas. Paired a deterministic 0–100 ATS rule engine and job-description keyword matcher with an Indonesian AI co-writer and exact A4 print/DOCX pipelines.',
-        id: 'Merancang workspace Next.js App Router + TypeScript modular dengan state slice Zustand dan skema validasi Zod ketat. Menggabungkan mesin aturan skor ATS 0–100 deterministik dan pencocok kata kunci lowongan dengan co-writer AI Indonesia serta pipeline ekspor A4 PDF/DOCX presisi.',
+        en: 'Engineered a local-first Next.js 16 + React 19 + TypeScript workspace backed by Zustand + IndexedDB, deterministic ATS rubric scoring, and exact 1:1 typography parity across DOM pagination, PDFKit vector rendering, and OOXML DOCX generation, plus 5 Zod-validated Gemini AI endpoints with sliding-window rate guards.',
+        id: 'Merancang workspace local-first Next.js 16 + React 19 + TypeScript dengan Zustand + IndexedDB, mesin aturan skor ATS deterministik, paritas tipografi 1:1 di DOM, PDFKit vektor, dan OOXML DOCX, serta 5 endpoint Gemini AI tervalidasi Zod dengan rate guard.',
       },
       outcome: {
-        en: 'Delivered a fast, mobile-first editing experience that lets candidates audit, refine, and export clean Harvard/ATS resumes immediately—demonstrating end-to-end SaaS product thinking from UX to schema safety.',
-        id: 'Menghadirkan pengalaman penyuntingan cepat mobile-first yang memungkinkan kandidat mengaudit, menyempurnakan, dan mengekspor CV Harvard/ATS secara instan—membuktikan eksekusi produk SaaS dari UX hingga keamanan skema.',
+        en: 'Shipped publicly to v1.10.0 at aksara-cv.nawawwow.my.id with WCAG 2.2 AA polish, strict CSP security headers, and automated verification spanning 155 Vitest tests and cross-viewport Playwright E2E suites.',
+        id: 'Dirilis publik hingga v1.10.0 di aksara-cv.nawawwow.my.id dengan aksesibilitas WCAG 2.2 AA, header keamanan CSP ketat, serta verifikasi otomatis mencakup 155 tes Vitest dan suite E2E Playwright.',
       },
     },
     highlights: {
       en: [
-        'Watermark-free A4 CV builder with real-time Harvard/ATS print preview and instant PDF/DOCX export',
-        'Deterministic 0–100 ATS scorer and job description keyword gap matcher',
-        'Indonesian AI co-writer backed by strict Zustand + Zod schema validation',
-        'Mobile-first split-pane editing experience with zero download paywalls',
+        'Watermark-free Google Docs-style A4 builder with 1:1 PDFKit vector & OOXML DOCX export',
+        '5 Gemini AI routes: 6-stage Career Coach with single-call TTS, EN/ID translation, PDF/DOCX import, and rewrite',
+        'Deterministic 0–100 ATS scorer, JD keyword gap matcher, and strict Zod v4 + IndexedDB local persistence',
+        'Verified with 155 Vitest tests (28 files), Playwright cross-viewport E2E, and WCAG 2.2 AA compliance',
       ],
       id: [
-        'Pembuat CV A4 bebas watermark dengan pratinjau cetak Harvard/ATS real-time dan ekspor PDF/DOCX instan',
-        'Skor ATS 0–100 deterministik serta pencocok kesenjangan kata kunci lowongan',
-        'Co-writer AI berbahasa Indonesia dengan validasi skema ketat menggunakan Zustand dan Zod',
-        'Pengalaman pengeditan split-pane mobile-first tanpa paywall unduhan',
+        'Editor A4 ala Google Docs bebas watermark dengan ekspor PDF vektor PDFKit & OOXML DOCX 1:1',
+        '5 endpoint Gemini AI: Wawancara Karier AI 6 tahap dengan TTS, terjemahan EN/ID, impor PDF/DOCX, dan rewrite',
+        'Skor ATS 0–100 deterministik, pencocok kata kunci lowongan, serta persistensi lokal IndexedDB + Zod v4',
+        'Terverifikasi 155 tes Vitest (28 file), Playwright E2E lintas viewport, dan standar WCAG 2.2 AA',
       ],
     },
-    date: '2025-01-01',
+    date: '2026-12-02',
   },
   {
     id: 'sar-mission-console',
@@ -216,6 +240,70 @@ export const projects: Project[] = [
       ],
     },
     date: '2024-01-01',
+  },
+  {
+    id: 'pantau-asn',
+    slug: 'pantau-asn',
+    title: 'PantauASN — CPNS 2026 Formation Radar & Alert Platform',
+    visualType: 'pantau-asn',
+    role: { en: 'Creator & Full-Stack Engineer', id: 'Kreator & Full-Stack Engineer' },
+    context: { en: 'Live Civic Tech Product · 2026', id: 'Produk Civic Tech Live · 2026' },
+    shortDescription: {
+      en: 'CPNS 2026 formation tracker across 24 Central Agencies featuring smart major matching, PP 5/2024 THP calculation, passwordless /radar dashboard, and automated Email/WhatsApp alerts.',
+      id: 'Pelacak formasi CPNS 2026 di 24 Instansi Pusat dengan smart matching prodi serumpun, kalkulasi THP PP 5/2024, dasbor /radar tanpa password, dan notifikasi Email/WhatsApp otomatis.',
+    },
+    longDescription: {
+      en: `PantauASN helps Indonesian civil service (CASN/CPNS 2026) applicants monitor phased formation announcements across 24 Central Government Ministries & Agencies (KepmenPANRB No. 613/2026) without manual checking. Built with Next.js 16 App Router, React 19, strict TypeScript, Neon Serverless PostgreSQL, Drizzle ORM, and Tailwind CSS v4—featuring a 3-step preference wizard (/mulai), passwordless magic-token dashboard (/radar), deterministic Take-Home Pay calculator (PP No. 5/2024 & PMK No. 32/2025), 3-hour Vercel Schedules portal diff monitoring, AI PDF curator studio (/admin), and deduplicated multi-channel notification fan-out.`,
+      id: `PantauASN membantu pelamar CASN/CPNS 2026 memantau rilis bertahap pengumuman formasi di 24 Instansi Pusat (KepmenPANRB No. 613/2026) tanpa pengecekan manual. Dibangun dengan Next.js 16 App Router, React 19, TypeScript ketat, Neon Serverless PostgreSQL, Drizzle ORM, dan Tailwind CSS v4—mencakup wizard preferensi 3 langkah (/mulai), dasbor radar tanpa password (/radar), kalkulator estimasi gaji THP deterministik (PP No. 5/2024 & PMK No. 32/2025), pemantauan perubahan portal 3-jam via Vercel Schedules, studio kurator PDF berbantuan AI (/admin), serta pengiriman notifikasi multi-kanal terdeduplikasi.`,
+    },
+    technologies: [
+      'Next.js',
+      'React.js',
+      'TypeScript',
+      'PostgreSQL',
+      'Drizzle ORM',
+      'Tailwind CSS',
+      'Zod',
+      'Vercel Schedules',
+    ],
+    category: 'web',
+    featured: false,
+    githubUrl: 'https://github.com/nawawwow/pantau-asn',
+    liveUrl: 'https://pantau-asn.nawawwow.my.id',
+    metrics: [
+      { value: '24 Agencies', label: { en: 'KepmenPANRB 613/2026', id: 'KepmenPANRB 613/2026' } },
+      { value: '3h Cron', label: { en: 'Portal Diff Monitor', id: 'Monitor Perubahan Portal' } },
+      { value: '27 Tests', label: { en: 'Vitest Automated Suite', id: 'Suite Otomatis Vitest' } },
+    ],
+    caseStudy: {
+      challenge: {
+        en: 'Central ministry CPNS 2026 formations open in staggered batches across 24 separate portals, forcing applicants to manually re-check agency PDFs while risking privacy if platforms request NIK or SSCASN credentials.',
+        id: 'Pengumuman formasi CPNS 2026 terbit bertahap di 24 portal kementerian/lembaga terpisah sehingga pelamar harus memantau PDF secara manual, sementara layanan pihak ketiga sering berisiko meminta data sensitif NIK.',
+      },
+      architecture: {
+        en: 'Architected a full-stack Next.js 16 + Neon Serverless PostgreSQL + Drizzle ORM application using passwordless magic tokens, 3-hour Vercel Schedules metadata diffing (ETag/Last-Modified), hybrid AI PDF ingestion in an authenticated /admin curator flow, and idempotent Email/WhatsApp alert fan-out.',
+        id: 'Merancang aplikasi full-stack Next.js 16 + Neon Serverless PostgreSQL + Drizzle ORM menggunakan magic token tanpa password, pemantauan metadata portal 3-jam lewat Vercel Schedules, ekstraksi PDF AI pada studio kurator /admin, dan pengiriman notifikasi terdeduplikasi.',
+      },
+      outcome: {
+        en: 'Launched live at pantau-asn.nawawwow.my.id under AGPL-3.0 with Diátaxis technical documentation, WCAG AA Civic Editorial tokens, and 27 passing unit and API integration tests.',
+        id: 'Dirilis live di pantau-asn.nawawwow.my.id berlisensi AGPL-3.0 lengkap dengan dokumentasi teknis Diátaxis, token desain Civic Editorial WCAG AA, dan 27 tes unit serta integrasi API yang lulus.',
+      },
+    },
+    highlights: {
+      en: [
+        'Smart education & sibling-major (prodi serumpun) matching plus deterministic PP 5/2024 THP simulator',
+        'Passwordless magic-token dashboard (/radar) & 3-step onboarding wizard (/mulai) storing zero NIK data',
+        'Neon Serverless PostgreSQL + Drizzle ORM schema, 3-hour Vercel Schedules cron, and AI PDF curator studio',
+        'Verified with 27 Vitest tests across matching, THP calculation, session, fan-out, and API routes',
+      ],
+      id: [
+        'Pencocokan prodi eksak & serumpun serta simulasi gaji THP deterministik (PP No. 5/2024)',
+        'Dasbor /radar tanpa password & wizard 3 langkah (/mulai) tanpa menyimpan data sensitif NIK',
+        'Skema Neon Serverless PostgreSQL + Drizzle ORM, cron Vercel Schedules 3-jam, dan studio kurator AI PDF',
+        'Terverifikasi 27 tes Vitest mencakup matcher, kalkulasi THP, sesi, fan-out notifikasi, dan API routes',
+      ],
+    },
+    date: '2026-11-30',
   },
   {
     id: 'curriculum-vitae',

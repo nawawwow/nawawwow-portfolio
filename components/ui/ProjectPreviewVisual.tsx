@@ -286,6 +286,11 @@ function SecondaryVisual({ visualType }: { visualType: ProjectVisualType }) {
     Exclude<ProjectVisualType, 'aksaracv' | 'sar-console' | 'feedpicker'>,
     { badge: string; heading: string; pills: string[] }
   > = {
+    'pantau-asn': {
+      badge: 'Live · pantau-asn.nawawwow.my.id',
+      heading: 'CPNS 2026 Radar · 24 Agencies & Passwordless Alerts',
+      pills: ['Next.js 16', 'Neon PostgreSQL', 'Drizzle ORM'],
+    },
     'resume-platform': {
       badge: 'SSOT · resume.json',
       heading: 'Modern A4 + Pure Harvard + OpenXML DOCX',
