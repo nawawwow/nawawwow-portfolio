@@ -23,8 +23,8 @@ export const experiences: Experience[] = [
   {
     id: 'falah-inovasi-teknologi',
     position: {
-      en: 'Software Engineer (Simulator Developer)',
-      id: 'Software Engineer (Simulator Developer)',
+      en: 'Simulator Developer (Full-Stack Software Engineer — React, TypeScript, Node.js)',
+      id: 'Simulator Developer (Full-Stack Software Engineer — React, TypeScript, Node.js)',
     },
     company: { en: 'PT. Falah Inovasi Teknologi', id: 'PT. Falah Inovasi Teknologi' },
     location: 'South Jakarta, DKI Jakarta, Indonesia',
