@@ -13,7 +13,7 @@ That curiosity led me to SMK Telkom Purwokerto and later to Telkom University (I
 
 Today, I work as a Full-Stack Software Engineer and Simulator Developer at PT. Falah Inovasi Teknologi, solely architecting and delivering end-to-end vertical stacks across React, TypeScript, Node.js, Electron.js, Tailwind CSS, and C++ (X-Plane 12 SDK, VBS4)—building 60 FPS real-time cockpit interfaces, desktop Instructor Operating Stations (IOS), and low-latency telemetry bridges.
 
-Beyond my day job, I build production web and AI products including AksaraCV (a watermark-free Next.js 16 + Gemini AI Harvard ATS CV studio) and PantauASN (a CPNS 2026 formation radar powered by Neon PostgreSQL, Drizzle ORM, and Vercel Schedules).
+Beyond my day job, I build production web and AI products like AksaraCV (a watermark-free Next.js 16 + Gemini AI Harvard ATS CV studio) and am currently developing PantauASN (WIP — a CPNS 2026 formation radar powered by Neon PostgreSQL, Drizzle ORM, and Vercel Schedules).
 
 Always open to connecting on full-stack engineering, AI workflows, real-time web/desktop systems, and cloud infrastructure. Let's build something impactful together.`,
     id: `Halo, saya Ahmad Nawawi. Perjalanan saya dengan komputer dimulai sejak sekolah dasar—berawal dari rasa ingin tahu pada game dan internet, mengutak-atik mod game, hingga mengetahui bahwa Minecraft dibangun menggunakan Java.
@@ -22,7 +22,7 @@ Rasa ingin tahu tersebut membawa saya ke SMK Telkom Purwokerto dan kemudian Telk
 
 Saat ini saya berkarya sebagai Full-Stack Software Engineer dan Simulator Developer di PT. Falah Inovasi Teknologi—merancang dan membangun vertical stack end-to-end lintas React, TypeScript, Node.js, Electron.js, Tailwind CSS, dan C++ (X-Plane 12 SDK, VBS4), mulai dari antarmuka kokpit real-time 60 FPS, desktop Instructor Operating Station (IOS), hingga telemetry bridge berlatensi rendah.
 
-Di luar pekerjaan utama, saya juga membangun produk web dan AI siap produksi seperti AksaraCV (studio CV Pure Harvard ATS Next.js 16 + Gemini AI bebas watermark) dan PantauASN (radar formasi CPNS 2026 berbasis Neon PostgreSQL, Drizzle ORM, dan Vercel Schedules).
+Di luar pekerjaan utama, saya juga membangun produk web dan AI siap produksi seperti AksaraCV (studio CV Pure Harvard ATS Next.js 16 + Gemini AI bebas watermark) serta sedang mengembangkan PantauASN (WIP — radar formasi CPNS 2026 berbasis Neon PostgreSQL, Drizzle ORM, dan Vercel Schedules).
 
 Terbuka untuk terhubung seputar full-stack engineering, alur kerja AI, sistem web/desktop real-time, dan infrastruktur cloud. Mari membangun solusi berdampak bersama.`,
   },

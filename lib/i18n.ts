@@ -41,7 +41,7 @@ export const translations = {
       id: 'Saya membangun aplikasi web full-stack & sistem real-time yang cepat dan siap produksi.',
     },
     subheadline: {
-      en: 'Ahmad Nawawi — Full-Stack & AI Engineer (Next.js, React, TypeScript, Node.js, Electron & Gemini AI). From sub-16ms 60 FPS aviation dashboards to live SaaS and civic-tech apps, I take complex products from architecture to production.',
+      en: 'Ahmad Nawawi — Full-Stack & AI Engineer (Next.js, React, TypeScript, Node.js, Electron & Gemini AI). From sub-16ms 60 FPS aviation dashboards to live SaaS products and civic-tech tooling, I take complex products from architecture to production.',
       id: 'Ahmad Nawawi — Full-Stack & AI Engineer (Next.js, React, TypeScript, Node.js, Electron & Gemini AI). Dari dashboard aviasi 60 FPS (<16ms) hingga produk SaaS dan civic-tech, saya menangani produk Anda tuntas dari arsitektur hingga rilis.',
     },
     startProject: { en: 'Start a Project', id: 'Diskusi Proyek' },
@@ -150,6 +150,7 @@ export const translations = {
       id: 'Tantangan rekayasa nyata, keputusan arsitektur, dan dampak yang terukur.',
     },
     viewAll: { en: 'View All 7 Projects', id: 'Lihat Semua 7 Proyek' },
+    wipBadge: { en: 'WIP', id: 'WIP' },
     viewCode: { en: 'Code', id: 'Kode' },
     viewLive: { en: 'Live', id: 'Live' },
     viewDetails: { en: 'Read Case Study', id: 'Baca Studi Kasus' },

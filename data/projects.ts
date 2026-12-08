@@ -24,6 +24,7 @@ export type Project = {
   id: string;
   slug: string;
   title: string;
+  status?: 'shipped' | 'wip';
   visualType: ProjectVisualType;
   role: LocalizedText;
   context: LocalizedText;
@@ -245,9 +246,10 @@ export const projects: Project[] = [
     id: 'pantau-asn',
     slug: 'pantau-asn',
     title: 'PantauASN — CPNS 2026 Formation Radar & Alert Platform',
+    status: 'wip',
     visualType: 'pantau-asn',
     role: { en: 'Creator & Full-Stack Engineer', id: 'Kreator & Full-Stack Engineer' },
-    context: { en: 'Live Civic Tech Product · 2026', id: 'Produk Civic Tech Live · 2026' },
+    context: { en: 'WIP · Civic Tech · 2026', id: 'WIP · Civic Tech · 2026' },
     shortDescription: {
       en: 'CPNS 2026 formation tracker across 24 Central Agencies featuring smart major matching, PP 5/2024 THP calculation, passwordless /radar dashboard, and automated Email/WhatsApp alerts.',
       id: 'Pelacak formasi CPNS 2026 di 24 Instansi Pusat dengan smart matching prodi serumpun, kalkulasi THP PP 5/2024, dasbor /radar tanpa password, dan notifikasi Email/WhatsApp otomatis.',
@@ -269,7 +271,6 @@ export const projects: Project[] = [
     category: 'web',
     featured: false,
     githubUrl: 'https://github.com/nawawwow/pantau-asn',
-    liveUrl: 'https://pantau-asn.nawawwow.my.id',
     metrics: [
       { value: '24 Agencies', label: { en: 'KepmenPANRB 613/2026', id: 'KepmenPANRB 613/2026' } },
       { value: '3h Cron', label: { en: 'Portal Diff Monitor', id: 'Monitor Perubahan Portal' } },
@@ -285,8 +286,8 @@ export const projects: Project[] = [
         id: 'Merancang aplikasi full-stack Next.js 16 + Neon Serverless PostgreSQL + Drizzle ORM menggunakan magic token tanpa password, pemantauan metadata portal 3-jam lewat Vercel Schedules, ekstraksi PDF AI pada studio kurator /admin, dan pengiriman notifikasi terdeduplikasi.',
       },
       outcome: {
-        en: 'Launched live at pantau-asn.nawawwow.my.id under AGPL-3.0 with Diátaxis technical documentation, WCAG AA Civic Editorial tokens, and 27 passing unit and API integration tests.',
-        id: 'Dirilis live di pantau-asn.nawawwow.my.id berlisensi AGPL-3.0 lengkap dengan dokumentasi teknis Diátaxis, token desain Civic Editorial WCAG AA, dan 27 tes unit serta integrasi API yang lulus.',
+        en: 'Currently in active development (WIP) under AGPL-3.0 with Diátaxis technical documentation, WCAG AA Civic Editorial tokens, and 27 passing unit and API integration tests.',
+        id: 'Saat ini masih dalam tahap pengembangan aktif (WIP) berlisensi AGPL-3.0 lengkap dengan dokumentasi teknis Diátaxis, token desain Civic Editorial WCAG AA, dan 27 tes unit serta integrasi API yang lulus.',
       },
     },
     highlights: {

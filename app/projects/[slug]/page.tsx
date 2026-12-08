@@ -50,6 +50,11 @@ export default async function ProjectDetailPage({ params }: { params: Params }) 
           <span className="rounded-full bg-brand-100 px-3 py-1 font-medium text-brand-800 dark:bg-accent dark:text-brand-300">
             {t(`projects.categories.${project.category}`)}
           </span>
+          {project.status === 'wip' && (
+            <span className="rounded-full bg-amber-100 px-3 py-1 font-mono font-semibold text-amber-800 dark:bg-amber-500/20 dark:text-amber-300">
+              {t('projects.wipBadge')}
+            </span>
+          )}
           <span className="font-mono">{getText(project.context, locale)}</span>
           <span className="inline-flex items-center gap-1">
             <Calendar className="h-3.5 w-3.5 text-brand-600 dark:text-brand-300" />

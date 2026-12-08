@@ -287,7 +287,7 @@ function SecondaryVisual({ visualType }: { visualType: ProjectVisualType }) {
     { badge: string; heading: string; pills: string[] }
   > = {
     'pantau-asn': {
-      badge: 'Live · pantau-asn.nawawwow.my.id',
+      badge: 'WIP · In Development',
       heading: 'CPNS 2026 Radar · 24 Agencies & Passwordless Alerts',
       pills: ['Next.js 16', 'Neon PostgreSQL', 'Drizzle ORM'],
     },

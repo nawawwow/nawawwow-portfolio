@@ -190,6 +190,11 @@ export function Projects({ featuredOnly = false, availableImages = {} }: Project
                         <span className="rounded-full bg-brand-100 px-2.5 py-0.5 font-medium text-brand-800 dark:bg-accent dark:text-brand-300">
                           {t(`projects.categories.${project.category}`)}
                         </span>
+                        {project.status === 'wip' && (
+                          <span className="rounded-full bg-amber-100 px-2.5 py-0.5 font-mono font-semibold text-amber-800 dark:bg-amber-500/20 dark:text-amber-300">
+                            {t('projects.wipBadge')}
+                          </span>
+                        )}
                         <span className="font-mono text-muted-foreground">
                           {getText(project.context, locale)}
                         </span>
@@ -339,6 +344,11 @@ export function Projects({ featuredOnly = false, availableImages = {} }: Project
                         <span className="rounded-full bg-brand-100 px-2.5 py-0.5 font-medium text-brand-800 dark:bg-accent dark:text-brand-300">
                           {t(`projects.categories.${project.category}`)}
                         </span>
+                        {project.status === 'wip' && (
+                          <span className="rounded-full bg-amber-100 px-2.5 py-0.5 font-mono font-semibold text-amber-800 dark:bg-amber-500/20 dark:text-amber-300">
+                            {t('projects.wipBadge')}
+                          </span>
+                        )}
                         <span className="font-mono text-muted-foreground">
                           {getText(project.context, locale)}
                         </span>
