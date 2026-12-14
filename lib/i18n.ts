@@ -77,8 +77,8 @@ export const translations = {
       en: 'Need a formal copy for hiring teams or procurement? Download either version below.',
       id: 'Butuh salinan formal untuk tim rekrutmen atau vendor? Unduh versi pilihan Anda di bawah.',
     },
-    downloadModernCV: { en: 'Modern Visual CV (PDF)', id: 'CV Modern Visual (PDF)' },
-    downloadHarvardCV: { en: 'Pure Harvard ATS CV (PDF)', id: 'CV Pure Harvard ATS (PDF)' },
+    downloadModernCV: { en: 'AksaraCV ATS 1-Page (PDF)', id: 'CV AksaraCV ATS 1 Hal. (PDF)' },
+    downloadHarvardCV: { en: 'AksaraCV ATS 2-Page (PDF)', id: 'CV AksaraCV ATS 2 Hal. (PDF)' },
     stats: {
       followers: { en: 'LinkedIn Followers', id: 'Pengikut LinkedIn' },
       connections: { en: 'Connections', id: 'Koneksi' },

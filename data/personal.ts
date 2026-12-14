@@ -34,8 +34,8 @@ Terbuka untuk terhubung seputar full-stack engineering, alur kerja AI, sistem we
   phone: '+62 857-0180-3349',
   whatsappNumber: '6285701803349',
   whatsappUrl: 'https://wa.me/6285701803349',
-  resumeUrl: '/Ahmad_Nawawi_CV.pdf',
-  resumeHarvardUrl: '/Ahmad_Nawawi_Harvard_CV.pdf',
+  resumeUrl: '/Ahmad-Nawawi-CV-FullStack-AI-1P.pdf',
+  resumeHarvardUrl: '/Ahmad-Nawawi-CV-FullStack-AI-2P.pdf',
   location: {
     en: 'Jakarta, Indonesia',
     id: 'Jakarta, Indonesia',
