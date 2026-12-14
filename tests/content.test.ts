@@ -76,6 +76,9 @@ describe('content selectors', () => {
     expect(featuredProjects).toHaveLength(3);
     expect(featuredProjects.every((project) => project.metrics.length >= 2)).toBe(true);
     expect(featuredProjects.every((project) => Boolean(project.caseStudy))).toBe(true);
+    const pantauAsn = projects.find((project) => project.slug === 'pantau-asn');
+    expect(pantauAsn?.status).toBe('wip');
+    expect(pantauAsn?.liveUrl).toBeUndefined();
     expect(skillLevelPercentages).toEqual({
       expert: 100,
       advanced: 75,
